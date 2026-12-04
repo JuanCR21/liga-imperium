@@ -1,11 +1,5 @@
-/* ============================================================
-   sw.js — Service worker de Liga Imperium Fantasy
-   Objetivo: que la web se pueda instalar como app y que SIEMPRE
-   muestre lo último que subas (red primero), pero siga abriéndose
-   sin conexión con lo último que se vio.
-   No hace falta tocar nada aquí.
-   ============================================================ */
-const VERSION = 'liga-imperium-v2';
+/* Service worker de Liga Imperium Fantasy */
+const VERSION = 'liga-imperium-v3';
 const NUCLEO = ['./', 'index.html', 'calc.js', 'loader.js', 'manifest.json', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -24,9 +18,6 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Red primero: siempre intenta traer lo más nuevo (revalidando con el
-// servidor, aunque el navegador tuviera una copia "fresca" guardada) y solo
-// si no hay conexión tira de la copia guardada.
 async function redPrimero(request, esNavegacion) {
   const cache = await caches.open(VERSION);
   try {
@@ -40,8 +31,6 @@ async function redPrimero(request, esNavegacion) {
   }
 }
 
-// Imágenes y tipografías: enseña la copia guardada al instante y por
-// detrás la refresca para la próxima vez.
 async function guardadaYRefresca(request) {
   const cache = await caches.open(VERSION);
   const guardada = await cache.match(request);

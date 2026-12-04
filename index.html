@@ -139,12 +139,7 @@
 
   section{scroll-margin-top:calc(3.6rem + env(safe-area-inset-top,0px));}
 
-  /* =========================================================
-     CLASIFICACIÓN — el bloque entero mide exactamente 100dvh y
-     todas las filas usan unidades "cqh" (relativas a la altura
-     real que le queda a la tabla tras el título), así que SIEMPRE
-     caben las 10 filas sin scroll, mida lo que mida el título.
-     ========================================================= */
+  /* ---------- Clasificación ---------- */
   #clasificacion{
     position:relative;
     height:100dvh;
@@ -350,6 +345,122 @@
     font-family:'Cinzel',serif;font-size:.98rem;color:var(--crema-100);margin-top:.6em;
   }
   .curiosidad-card .detalle-curiosidad{font-size:.72rem;color:var(--oro-300);opacity:.85;margin-top:.2em;}
+  .curiosidad-card{cursor:pointer;}
+  .curiosidad-card .cur-ver{
+    font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.16em;color:var(--oro-300);
+    opacity:.45;margin-top:.9em;transition:opacity .2s ease,transform .2s ease;
+  }
+  .curiosidad-card:hover .cur-ver,.curiosidad-card:focus-visible .cur-ver{opacity:1;transform:translateX(2px);}
+
+  /* ---------- Top 3 de cada curiosidad ---------- */
+  .modal-caja.cur{max-width:600px;padding-top:1.8rem;}
+  .cur-cabecera{
+    display:flex;align-items:center;gap:.9rem;padding:0 1.8rem 1rem 0;
+    border-bottom:1px solid var(--linea);margin-bottom:1rem;
+  }
+  .cur-icono{font-size:2.1rem;line-height:1;flex:none;}
+  .cur-titulo{font-family:'Cinzel',serif;font-size:1.25rem;color:var(--crema-100);line-height:1.2;}
+  .cur-sub-cab{font-size:.84rem;color:var(--oro-300);opacity:.85;margin-top:.2em;}
+  .cur-nota{font-size:.72rem;color:var(--crema-100);opacity:.55;text-align:center;margin-top:.9rem;letter-spacing:.02em;}
+
+  .cur-fila{
+    border:1px solid var(--linea);border-radius:.8rem;margin-bottom:.65rem;overflow:hidden;
+    background:linear-gradient(160deg,rgba(15,42,28,.75),rgba(22,58,38,.45));
+    transition:border-color .2s ease;
+    animation:curEntrada .45s cubic-bezier(.16,1,.3,1) both;
+  }
+  .cur-fila.abierto{border-color:rgba(227,200,118,.5);}
+  @keyframes curEntrada{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+  .cur-cab-fila{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;cursor:pointer;transition:background .18s ease;}
+  .cur-cab-fila:hover{background:rgba(227,200,118,.06);}
+  .cur-medalla{
+    width:2rem;height:2rem;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-weight:700;font-size:.8rem;border:1.5px solid var(--oro-400);
+  }
+  .cur-medalla.m1{background:radial-gradient(circle at 35% 30%,#f4e2a0,#c9a13e);color:#241a05;border-color:#f4e2a0;}
+  .cur-medalla.m2{background:radial-gradient(circle at 35% 30%,#e4e4e4,#a7a7a7);color:#1c1c1c;border-color:#e4e4e4;}
+  .cur-medalla.m3{background:radial-gradient(circle at 35% 30%,#dfae7e,#a5673a);color:#241705;border-color:#dfae7e;}
+  .cur-quien{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;}
+  .cur-escudo{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;flex:none;background:var(--verde-700);border:1px solid var(--linea);}
+  .cur-txt{min-width:0;}
+  .cur-nombre{font-family:'Cinzel',serif;font-size:.92rem;color:var(--crema-100);line-height:1.25;}
+  .cur-vs{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;opacity:.6;margin:0 .15em;}
+  .cur-sub{font-size:.74rem;color:var(--crema-100);opacity:.6;margin-top:.1em;}
+  .cur-valor{text-align:right;flex:none;font-family:'Cinzel',serif;color:var(--oro-400);}
+  .cur-valor b{display:block;font-size:1.25rem;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .cur-valor small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.64rem;letter-spacing:.05em;color:var(--crema-100);opacity:.6;}
+  .cur-flecha{flex:none;color:var(--oro-300);transition:transform .25s ease;}
+  .cur-fila.abierto .cur-flecha{transform:rotate(180deg);}
+  .cur-detalle{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s cubic-bezier(.4,0,.2,1);}
+  .cur-fila.abierto .cur-detalle{grid-template-rows:1fr;}
+  .cur-detalle-inner{min-height:0;overflow:hidden;}
+  .cur-cuerpo{padding:.1rem .85rem .9rem;border-top:1px solid var(--linea);}
+  .cur-bt{
+    font-family:'Cinzel',serif;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--oro-300);opacity:.85;margin:.8rem 0 .4rem;
+  }
+  .cur-cuerpo .ficha-stats{margin:.9rem 0 0;}
+
+  .cur-partidos{max-height:12.5rem;overflow-y:auto;padding-right:.3rem;}
+  .cur-partidos::-webkit-scrollbar{width:6px;}
+  .cur-partidos::-webkit-scrollbar-thumb{background:var(--linea);border-radius:3px;}
+  .cur-partido{display:flex;align-items:center;gap:.6rem;padding:.42rem 0;border-bottom:1px solid var(--linea);}
+  .cur-partido:last-child{border-bottom:none;}
+  .cp-j{font-family:'Cinzel',serif;font-size:.64rem;color:var(--oro-300);width:2rem;flex:none;letter-spacing:.04em;}
+  .cp-rival{flex:1;min-width:0;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cp-res{font-family:'Cinzel',serif;font-weight:700;font-size:.95rem;flex:none;}
+  .cp-res.victoria{color:var(--oliva-400);}
+  .cp-res.derrota{color:var(--grana-500);}
+  .cur-cadena{border-left:2px solid var(--oro-400);padding-left:.7rem;max-height:none;}
+
+  .mb-grafico{position:relative;height:96px;margin-top:.2rem;}
+  .mb-cols{position:absolute;inset:0;display:flex;gap:2px;}
+  .mb-col{position:relative;flex:1;min-width:0;padding:0;border:none;border-radius:3px;background:none;cursor:pointer;transition:background .15s ease;}
+  .mb-col:hover,.mb-col.sel{background:rgba(227,200,118,.14);}
+  .mb-barra{
+    position:absolute;left:16%;right:16%;min-height:2px;border-radius:3px 3px 0 0;
+    background:var(--oro-400);transition:filter .15s ease;
+  }
+  .mb-col:hover .mb-barra,.mb-col.sel .mb-barra{filter:brightness(1.25);}
+  .mb-col.victoria .mb-barra{background:var(--oliva-400);}
+  .mb-col.empate .mb-barra{background:var(--crema-100);opacity:.8;}
+  .mb-col.derrota .mb-barra{background:var(--grana-500);}
+  .mb-cero{position:absolute;left:0;right:0;height:1px;background:rgba(243,239,226,.35);pointer-events:none;}
+  .mb-eje{display:flex;gap:2px;margin-top:.25rem;}
+  .mb-eje span{flex:1;min-width:0;text-align:center;font-size:.54rem;color:var(--crema-100);opacity:.55;}
+  .mb-cap{min-height:1.5em;margin-top:.55rem;font-size:.82rem;color:var(--oro-300);text-align:center;}
+  .mb-leyenda{display:flex;gap:.9rem;justify-content:center;font-size:.66rem;color:var(--crema-100);opacity:.7;margin-top:.3rem;}
+  .mb-leyenda i{display:inline-block;width:.55rem;height:.55rem;border-radius:2px;margin-right:.25rem;vertical-align:baseline;}
+  .mb-leyenda i.v{background:var(--oliva-400);}
+  .mb-leyenda i.e{background:var(--crema-100);}
+  .mb-leyenda i.d{background:var(--grana-500);}
+
+  .cur-formula{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.8rem 0 .2rem;font-family:'Cinzel',serif;}
+  .cur-formula span{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.66rem;letter-spacing:.06em;color:var(--crema-100);opacity:.8;}
+  .cur-formula span b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--crema-100);line-height:1.1;}
+  .cur-formula span.res{opacity:1;}
+  .cur-formula span.res b{color:var(--oro-400);}
+  .cur-formula em{font-style:normal;font-size:1.2rem;color:var(--oro-300);opacity:.7;}
+
+  .cur-split-nombres{display:flex;justify-content:space-between;gap:.8rem;margin:.7rem 0 .3rem;font-size:.78rem;color:var(--crema-100);opacity:.8;}
+  .cur-split{display:flex;gap:2px;height:1.5rem;border-radius:.5rem;overflow:hidden;}
+  .cur-split-lado{display:flex;align-items:center;justify-content:center;min-width:1.6rem;font-family:'Cinzel',serif;font-weight:700;font-size:.85rem;transition:width .5s cubic-bezier(.16,1,.3,1);}
+  .cur-split-lado.local{background:linear-gradient(90deg,#c9a13e,#e3c876);color:#241a05;}
+  .cur-split-lado.visitante{background:linear-gradient(90deg,#5d7a2e,#7c9a3f);color:#f3efe2;}
+
+  .cima-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(1.9rem,1fr));gap:.3rem;}
+  .cima-celda{
+    padding:.38rem 0;border-radius:.4rem;border:1px solid var(--linea);background:rgba(7,15,10,.45);
+    color:var(--crema-100);opacity:.55;font-family:'Cinzel',serif;font-size:.72rem;
+    transition:opacity .15s ease,transform .15s ease;
+  }
+  .cima-celda:hover,.cima-celda.sel{opacity:1;transform:translateY(-2px);}
+  .cima-celda.lider{background:linear-gradient(180deg,#f4e2a0,#c9a13e);border-color:#f4e2a0;color:#241a05;opacity:1;font-weight:700;}
+  @media (prefers-reduced-motion:reduce){
+    .cur-fila{animation:none;}
+    .cur-detalle,.cur-split-lado{transition:none;}
+  }
+
 
   /* ---------- Evolución de posiciones ---------- */
   .evolucion-wrap{max-width:1300px;margin:0 auto;}
@@ -520,9 +631,7 @@
     .fila-equipo.entrada{animation:none;opacity:1;}
   }
 
-  /* =========================================================
-     SECCIONES GENERALES (simulador / histórico)
-     ========================================================= */
+  /* ---------- Secciones generales ---------- */
   .seccion{
     padding:3.2rem 1.1rem 3.6rem;
     background:
@@ -712,6 +821,427 @@
     font-size:.85rem;letter-spacing:.03em;opacity:.85;transition:opacity .18s ease,color .18s ease;
   }
   footer .ig-footer:hover{opacity:1;color:var(--oro-400);}
+
+  /* ---------- Avisos ---------- */
+  .acciones-top{display:flex;align-items:center;gap:.5rem;}
+  .campana{
+    position:relative;width:2.4rem;height:2.4rem;border-radius:.4rem;border:1px solid var(--linea);
+    background:var(--verde-800);color:var(--oro-300);display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:background .2s ease,border-color .2s ease;
+  }
+  .campana:hover{background:var(--verde-700);border-color:var(--oro-400);}
+  .campana.suena svg{animation:campanada .9s ease 1;transform-origin:50% 8%;}
+  @keyframes campanada{
+    0%,100%{transform:rotate(0);}15%{transform:rotate(14deg);}30%{transform:rotate(-12deg);}
+    45%{transform:rotate(8deg);}60%{transform:rotate(-6deg);}75%{transform:rotate(3deg);}
+  }
+  .campana-punto{
+    position:absolute;top:-.35rem;right:-.35rem;min-width:1.1rem;height:1.1rem;padding:0 .25rem;
+    border-radius:.6rem;background:var(--grana-500);color:#fff;font-size:.68rem;font-weight:700;
+    font-family:'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:center;
+  }
+  .av-permiso{
+    display:flex;align-items:center;gap:.8rem;justify-content:space-between;flex-wrap:wrap;
+    padding:.7rem .8rem;border:1px dashed var(--linea);border-radius:.8rem;margin:.2rem 0 .9rem;
+    font-size:.82rem;color:var(--crema-100);
+  }
+  .av-permiso span{opacity:.8;flex:1;min-width:12rem;}
+  .av-permiso button{
+    background:none;border:1px solid var(--oro-400);color:var(--oro-400);border-radius:2rem;
+    padding:.35rem .9rem;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:.04em;cursor:pointer;
+  }
+  .av-permiso button:hover{background:rgba(227,200,118,.1);}
+  .av-lista{display:flex;flex-direction:column;gap:.55rem;}
+  .av-item{
+    border:1px solid var(--linea);border-radius:.8rem;overflow:hidden;
+    background:linear-gradient(160deg,rgba(15,42,28,.75),rgba(22,58,38,.45));transition:border-color .2s ease;
+  }
+  .av-item.nuevo{border-color:rgba(227,200,118,.55);}
+  .av-cab{display:flex;align-items:center;gap:.7rem;padding:.7rem .8rem;cursor:pointer;}
+  .av-cab:hover{background:rgba(227,200,118,.06);}
+  .av-icono{font-size:1.4rem;flex:none;line-height:1;}
+  .av-tit{flex:1;min-width:0;}
+  .av-tit b{display:block;font-family:'Cinzel',serif;font-size:.92rem;color:var(--crema-100);line-height:1.25;font-weight:600;}
+  .av-tit small{font-size:.74rem;color:var(--oro-300);opacity:.8;}
+  .av-punto{width:.55rem;height:.55rem;border-radius:50%;background:var(--grana-500);flex:none;}
+  .av-cuerpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.4,0,.2,1);}
+  .av-item.abierto .av-cuerpo{grid-template-rows:1fr;}
+  .av-cuerpo-in{min-height:0;overflow:hidden;}
+  .av-texto{padding:.7rem .9rem .9rem;border-top:1px solid var(--linea);font-size:.9rem;line-height:1.55;color:var(--crema-100);opacity:.92;}
+  .av-texto img{display:block;max-width:100%;border-radius:.6rem;margin-top:.7rem;}
+  .av-vacio{text-align:center;opacity:.55;padding:1.6rem 0;font-size:.92rem;}
+
+  /* ---------- Fin de temporada ---------- */
+  .fin-temporada{
+    max-width:620px;margin:0 auto;text-align:center;padding:2rem 1.4rem;
+    border:1px solid var(--linea);border-radius:1rem;
+    background:linear-gradient(160deg,var(--verde-800),var(--verde-700));
+    box-shadow:0 12px 30px -18px var(--sombra);
+  }
+  .fin-temporada .fin-icono{font-size:2.4rem;line-height:1;}
+  .fin-temporada h3{font-family:'Cinzel',serif;font-size:1.3rem;color:var(--crema-100);margin:.5rem 0 .3rem;font-weight:600;}
+  .fin-temporada p{margin:.3rem auto 0;max-width:40ch;font-size:.95rem;opacity:.8;}
+  .fin-temporada .fin-campeon{margin-top:1rem;font-family:'Cinzel',serif;color:var(--oro-400);font-size:1.05rem;}
+
+  /* ---------- Predicción ---------- */
+  .prediccion{max-width:1100px;margin:2.8rem auto 0;}
+  .pred-titulo{text-align:center;margin-bottom:1.3rem;}
+  .pred-titulo .eyebrow{color:var(--oro-300);font-size:.72rem;letter-spacing:.3em;font-family:'Cinzel',serif;}
+  .pred-titulo h3{margin:.25em 0 0;font-family:'Cinzel',serif;font-size:clamp(1.25rem,3.2vw,1.8rem);color:var(--crema-100);font-weight:600;}
+  .pred-titulo p{margin:.5em auto 0;max-width:56ch;font-size:.95rem;opacity:.72;}
+  .pred-bloque{
+    background:linear-gradient(160deg,var(--verde-800),var(--verde-700));
+    border:1px solid var(--linea);border-radius:1rem;padding:1rem .9rem;margin-bottom:1.1rem;
+    box-shadow:0 12px 30px -18px var(--sombra);
+  }
+  .pred-bloque-titulo{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--oro-300);margin:0 0 .7rem;opacity:.9;}
+  .pred-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:.3rem;}
+  .pred-svg{display:block;}
+  .pred-svg text{font-family:'Barlow Condensed',sans-serif;}
+  .pred-svg .linea{transition:opacity .2s ease;}
+  .pred-svg.hay-sel .linea{opacity:.14;}
+  .pred-svg.hay-sel .linea.sel{opacity:1;}
+  .pred-leyenda{display:flex;flex-wrap:wrap;gap:.4rem .5rem;justify-content:center;margin-top:.8rem;}
+  .pred-chip{
+    display:inline-flex;align-items:center;gap:.4rem;background:none;border:1px solid var(--linea);color:var(--crema-100);
+    border-radius:2rem;padding:.22rem .65rem;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;cursor:pointer;
+    transition:border-color .2s ease,background .2s ease;
+  }
+  .pred-chip i{width:.6rem;height:.6rem;border-radius:50%;display:inline-block;}
+  .pred-chip:hover{border-color:rgba(227,200,118,.5);}
+  .pred-chip.sel{border-color:var(--oro-400);background:rgba(227,200,118,.1);}
+  .pred-nota{margin-top:.7rem;text-align:center;font-size:.74rem;opacity:.6;}
+
+  .pred-fila{
+    display:grid;grid-template-columns:2rem minmax(0,1fr) repeat(var(--cols),2.75rem);
+    align-items:center;gap:.35rem;padding:.4rem .15rem;border-bottom:1px solid var(--linea);
+  }
+  .pred-fila:last-child{border-bottom:none;}
+  .pred-cab{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.08em;color:var(--oro-300);opacity:.85;padding-bottom:.5rem;}
+  .pred-cab div{text-align:center;}
+  .pred-cab div:nth-child(2){text-align:left;}
+  .pred-eq{display:flex;align-items:center;gap:.45rem;min-width:0;}
+  .pred-eq img{width:1.6rem;height:1.6rem;border-radius:50%;object-fit:cover;background:var(--verde-700);border:1px solid var(--linea);flex:none;}
+  .pred-eq span{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pred-celda{text-align:center;line-height:1.15;}
+  .pred-celda b{display:block;font-family:'Cinzel',serif;font-size:.86rem;color:var(--crema-100);font-weight:600;}
+  .pred-celda small{display:block;font-size:.62rem;letter-spacing:.02em;opacity:.7;}
+  .pred-celda small.sube{color:var(--oliva-400);opacity:1;}
+  .pred-celda small.baja{color:var(--grana-500);opacity:1;}
+  .pred-celda.final b{color:var(--oro-400);font-size:.95rem;}
+  .pred-fila .cur-medalla{width:1.7rem;height:1.7rem;font-size:.66rem;}
+
+  .obj-cab{display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem;}
+  .obj-cab .obj-icono{font-size:1.6rem;line-height:1;}
+  .obj-cab b{display:block;font-family:'Cinzel',serif;font-size:1rem;color:var(--crema-100);font-weight:600;}
+  .obj-cab small{font-size:.8rem;opacity:.7;}
+  .obj-controles{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem;}
+  @media (max-width:480px){ .obj-controles{grid-template-columns:1fr;} }
+  .obj-controles label{display:block;font-size:.68rem;letter-spacing:.12em;color:var(--oro-300);opacity:.8;margin-bottom:.25rem;}
+  .obj-controles select,.cal-controles select,.cmp-selectores select{
+    width:100%;background:var(--verde-950);color:var(--crema-100);border:1px solid var(--linea);
+    border-radius:.5rem;padding:.5rem .6rem;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;
+  }
+  .obj-resultado{border-top:1px dashed var(--linea);padding-top:.9rem;font-size:.95rem;line-height:1.55;}
+  .obj-veredicto{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;}
+  .obj-etiqueta{
+    font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:.2rem .6rem;border-radius:2rem;border:1px solid currentColor;white-space:nowrap;
+  }
+  .obj-etiqueta.bien{color:var(--oliva-400);}
+  .obj-etiqueta.medio{color:var(--oro-400);}
+  .obj-etiqueta.mal{color:var(--grana-500);}
+  .obj-resultado p{margin:.35rem 0 0;opacity:.88;}
+  .obj-resultado b{color:var(--oro-300);font-weight:600;}
+  .obj-esfuerzo{height:.5rem;border-radius:.3rem;background:rgba(7,15,10,.6);overflow:hidden;margin:.7rem 0 .2rem;}
+  .obj-esfuerzo i{display:block;height:100%;border-radius:.3rem;background:linear-gradient(90deg,var(--oliva-500),var(--oro-400),var(--grana-500));background-size:var(--ancho-total,100%) 100%;transition:width .4s cubic-bezier(.16,1,.3,1);}
+  .obj-esfuerzo-txt{display:flex;justify-content:space-between;font-size:.66rem;opacity:.6;letter-spacing:.05em;}
+
+  /* ---------- Calendario ---------- */
+  .cal-controles{display:flex;gap:.7rem;justify-content:center;align-items:center;flex-wrap:wrap;max-width:760px;margin:-.8rem auto 1.4rem;}
+  .cal-controles select{width:auto;min-width:11rem;}
+  .cal-toggle{
+    background:none;border:1px solid var(--linea);color:var(--oro-300);border-radius:2rem;padding:.42rem 1rem;
+    font-family:'Barlow Condensed',sans-serif;font-size:.88rem;letter-spacing:.04em;cursor:pointer;
+    transition:border-color .2s ease,color .2s ease,background .2s ease;
+  }
+  .cal-toggle:hover{border-color:rgba(227,200,118,.5);}
+  .cal-toggle[aria-pressed="true"]{border-color:var(--oro-400);color:var(--oro-400);background:rgba(227,200,118,.08);}
+  .cal-lista{max-width:760px;margin:0 auto;}
+  .cal-nota{max-width:760px;margin:0 auto 1.1rem;text-align:center;font-size:.8rem;opacity:.6;}
+  .cal-sep{font-family:'Cinzel',serif;letter-spacing:.22em;font-size:.68rem;color:var(--oro-300);opacity:.75;text-align:center;margin:1.8rem 0 .9rem;}
+  .cal-j{
+    border:1px solid var(--linea);border-radius:.9rem;margin-bottom:.7rem;overflow:hidden;
+    background:linear-gradient(160deg,var(--verde-800),var(--verde-700));transition:border-color .2s ease,opacity .25s ease,filter .25s ease;
+  }
+  .cal-j.en-juego{border-color:var(--oro-400);box-shadow:0 0 0 1px rgba(227,200,118,.22),0 14px 30px -18px var(--sombra);}
+  .cal-j.terminada{opacity:.58;filter:saturate(.5);}
+  .cal-j.terminada:hover,.cal-j.terminada.abierto{opacity:.95;filter:none;}
+  .cal-cab{display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;cursor:pointer;}
+  .cal-cab:hover{background:rgba(227,200,118,.05);}
+  .cal-cab b{font-family:'Cinzel',serif;font-size:1rem;color:var(--crema-100);font-weight:600;}
+  .cal-cab .cal-resumen{flex:1;font-size:.78rem;opacity:.65;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cal-tag{font-size:.6rem;letter-spacing:.1em;padding:.15rem .55rem;border-radius:2rem;border:1px solid var(--linea);color:var(--oro-300);white-space:nowrap;font-family:'Cinzel',serif;}
+  .cal-tag.vivo{background:var(--oro-400);color:#241a05;border-color:var(--oro-400);}
+  .cal-tag.hecha{color:var(--oliva-400);border-color:rgba(163,194,92,.45);}
+  .cal-tag.caos{color:var(--oro-400);border-color:rgba(227,200,118,.5);}
+  .cal-flecha{flex:none;color:var(--oro-300);transition:transform .25s ease;}
+  .cal-j.abierto .cal-flecha{transform:rotate(180deg);}
+  .cal-cuerpo{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1);}
+  .cal-j.abierto .cal-cuerpo{grid-template-rows:1fr;}
+  .cal-cuerpo-in{min-height:0;overflow:hidden;}
+  .cal-partidos{padding:.3rem .9rem .8rem;border-top:1px solid var(--linea);}
+  .cal-partidos .marcador.futuro{font-size:.8rem;letter-spacing:.2em;color:var(--oro-300);opacity:.7;}
+  .cal-partidos .fila-hist.destacado{background:rgba(227,200,118,.07);border-radius:.5rem;}
+  .cal-caos-equipos{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;padding:.6rem 0 .3rem;}
+  .cal-caos-equipos img{width:2.2rem;height:2.2rem;border-radius:50%;object-fit:cover;background:var(--verde-700);border:1px solid var(--linea);}
+  .cal-caos-nota{text-align:center;font-size:.8rem;opacity:.7;padding:.2rem 0 .1rem;}
+  .cal-solo{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:center;gap:.6rem;padding:.55rem .9rem;border-bottom:1px solid var(--linea);}
+  .cal-solo:last-child{border-bottom:none;}
+  .cal-solo .rival{display:flex;align-items:center;gap:.5rem;min-width:0;}
+  .cal-solo .rival img{width:1.6rem;height:1.6rem;border-radius:50%;object-fit:cover;background:var(--verde-700);flex:none;}
+  .cal-solo .rival span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem;}
+  .cal-solo .jj{font-family:'Cinzel',serif;font-size:.7rem;color:var(--oro-300);}
+  .cal-solo .res{font-family:'Cinzel',serif;font-weight:700;font-size:.9rem;color:var(--oro-400);}
+  .cal-solo .res.victoria{color:var(--oliva-400);}
+  .cal-solo .res.derrota{color:var(--grana-500);}
+  .cal-solo .res.empate{color:var(--crema-100);}
+  .cal-solo .res small{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:.6rem;opacity:.7;letter-spacing:.06em;text-align:right;}
+  .cal-solo-lista{border:1px solid var(--linea);border-radius:.9rem;overflow:hidden;background:linear-gradient(160deg,var(--verde-800),var(--verde-700));}
+  .cal-solo.terminada{opacity:.6;}
+
+  /* ---------- Comparador ---------- */
+  .cmp{max-width:720px;margin:0 auto;}
+  .cmp-selectores{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:center;}
+  .cmp-swap{
+    width:2.3rem;height:2.3rem;border-radius:50%;border:1px solid var(--linea);background:var(--verde-800);
+    color:var(--oro-300);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:transform .3s ease,border-color .2s ease;
+  }
+  .cmp-swap:hover{border-color:var(--oro-400);transform:rotate(180deg);}
+  .cmp-duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6rem;margin:1.4rem 0 1rem;text-align:center;}
+  .cmp-duelo .equipo-clicable{display:block;}
+  .cmp-escudo{width:4.4rem;height:4.4rem;border-radius:50%;object-fit:cover;border:2.5px solid var(--oro-400);background:var(--verde-700);}
+  .cmp-nombre{font-family:'Cinzel',serif;font-size:.95rem;margin-top:.45rem;line-height:1.2;color:var(--crema-100);}
+  .cmp-vs{font-family:'Cinzel',serif;color:var(--oro-300);letter-spacing:.2em;font-size:.85rem;}
+  .cmp-fila{display:grid;grid-template-columns:3.2rem 1fr 3.2rem;align-items:center;gap:.5rem;padding:.3rem 0;}
+  .cmp-fila .v{font-family:'Cinzel',serif;font-size:.95rem;text-align:center;opacity:.7;}
+  .cmp-fila .v.gana{color:var(--oro-400);opacity:1;font-weight:700;}
+  .cmp-centro .eti{text-align:center;font-size:.62rem;letter-spacing:.12em;color:var(--oro-300);opacity:.85;margin-bottom:.2rem;text-transform:uppercase;}
+  .cmp-split{display:flex;gap:2px;height:.42rem;}
+  .cmp-split i{display:block;height:100%;transition:width .45s cubic-bezier(.16,1,.3,1);}
+  .cmp-split i.a{background:var(--oro-400);border-radius:.3rem 0 0 .3rem;}
+  .cmp-split i.b{background:var(--oliva-400);border-radius:0 .3rem .3rem 0;}
+  .cmp-split i.flojo{opacity:.4;}
+  .cmp-resumen{display:flex;justify-content:space-around;text-align:center;margin:.2rem 0 .8rem;}
+  .cmp-resumen div b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--oro-400);line-height:1.1;}
+  .cmp-resumen div span{font-size:.64rem;letter-spacing:.1em;opacity:.7;text-transform:uppercase;}
+  .cmp-tira{display:grid;grid-template-columns:repeat(auto-fill,minmax(2.1rem,1fr));gap:.3rem;}
+  .cmp-j{
+    display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.3rem 0;border-radius:.45rem;
+    border:1px solid var(--linea);background:rgba(7,15,10,.35);cursor:pointer;color:var(--crema-100);
+    font-family:'Cinzel',serif;transition:border-color .15s ease,transform .15s ease;
+  }
+  .cmp-j:hover,.cmp-j.sel{border-color:var(--oro-400);transform:translateY(-2px);}
+  .cmp-j .n{font-size:.58rem;opacity:.7;}
+  .cmp-j .c{width:1.15rem;height:1.15rem;border-radius:50%;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700;color:#10150c;}
+  .cmp-j .c.victoria{background:var(--oliva-400);}
+  .cmp-j .c.empate{background:var(--crema-100);}
+  .cmp-j .c.derrota{background:var(--grana-500);}
+  .cmp-j .c.caos{background:var(--oro-400);}
+  .cmp-leyenda{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;font-size:.68rem;opacity:.72;margin-bottom:.6rem;}
+  .cmp-leyenda b{font-family:'Cinzel',serif;}
+  .cmp-proximo{text-align:center;font-size:.85rem;opacity:.8;margin-top:.7rem;}
+
+  /* ---------- Tarjeta de puntos fantasy ---------- */
+  .curiosidad-card.ancha{text-align:left;}
+  .curiosidad-card.ancha .pf-cab{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;}
+  .curiosidad-card.ancha .pf-cab .icono-curiosidad{margin:0;font-size:1.5rem;}
+  .curiosidad-card.ancha .pf-cab .label-curiosidad{margin:0;font-size:.72rem;}
+  .pf-top{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--linea);}
+  .pf-top:first-of-type{border-top:none;}
+  .pf-top .cur-medalla{width:1.7rem;height:1.7rem;font-size:.66rem;}
+  .pf-top img{width:1.8rem;height:1.8rem;border-radius:50%;object-fit:cover;background:var(--verde-700);border:1px solid var(--linea);flex:none;}
+  .pf-top .pf-nombre{flex:1;min-width:0;font-family:'Cinzel',serif;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pf-top .pf-pts{font-family:'Cinzel',serif;color:var(--oro-400);font-size:1rem;}
+  .pf-top .pf-pts small{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;opacity:.6;margin-left:.2rem;letter-spacing:.05em;}
+  .curiosidad-card.ancha .cur-ver{text-align:center;}
+  .pf-fila{display:flex;align-items:center;gap:.7rem;padding:.55rem .2rem;border-bottom:1px solid var(--linea);}
+  .pf-fila:last-child{border-bottom:none;}
+  .pf-fila img{width:2rem;height:2rem;border-radius:50%;object-fit:cover;background:var(--verde-700);border:1px solid var(--linea);flex:none;}
+  .pf-fila .pf-centro{flex:1;min-width:0;}
+  .pf-fila .pf-nombre{font-family:'Cinzel',serif;font-size:.9rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .pf-fila .pf-barra{height:.28rem;border-radius:.2rem;background:rgba(7,15,10,.55);margin-top:.3rem;overflow:hidden;}
+  .pf-fila .pf-barra i{display:block;height:100%;background:linear-gradient(90deg,var(--oliva-500),var(--oro-400));border-radius:.2rem;}
+  .pf-fila .pf-pts{font-family:'Cinzel',serif;color:var(--oro-400);font-size:1.05rem;min-width:3.2rem;text-align:right;}
+  .pf-fila .cur-medalla{width:1.9rem;height:1.9rem;font-size:.7rem;}
+  .cur-medalla.m0{background:rgba(7,15,10,.5);color:var(--crema-100);border-color:var(--linea);}
+  .curiosidades-grid{grid-auto-flow:dense;}
+
+  /* ---------- Curiosidades: rejilla y tarjetas ---------- */
+  .curiosidades-grid{grid-template-columns:repeat(2,1fr);gap:.6rem;grid-auto-flow:dense;}
+  .curiosidad-card{
+    --acento:var(--oro-400);position:relative;overflow:hidden;padding:1.1rem .9rem 1rem;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .curiosidad-card[data-tono="oliva"]{--acento:var(--oliva-400);}
+  .curiosidad-card[data-tono="grana"]{--acento:var(--grana-500);}
+  .curiosidad-card[data-tono="crema"]{--acento:var(--crema-100);}
+  .curiosidad-card::before{
+    content:"";position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--acento),transparent);opacity:.85;
+  }
+  .curiosidad-card::after{
+    content:"";position:absolute;width:7rem;height:7rem;right:-2.8rem;top:-2.8rem;border-radius:50%;
+    background:radial-gradient(circle,var(--acento),transparent 68%);opacity:.12;pointer-events:none;transition:opacity .25s ease;
+  }
+  .curiosidad-card:hover::after{opacity:.24;}
+  .curiosidad-card .icono-curiosidad{
+    width:2.5rem;height:2.5rem;margin-bottom:.35rem;border-radius:50%;font-size:1.3rem;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(7,15,10,.45);border:1px solid var(--acento);
+    box-shadow:0 0 14px -4px var(--acento);
+  }
+  .curiosidad-card .valor-curiosidad{font-size:1.45rem;color:var(--acento);}
+  .curiosidad-card .label-curiosidad{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.06em;opacity:.95;margin-top:.3em;}
+  .curiosidad-card .cur-criterio{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;opacity:.5;margin-top:.1em;}
+  .curiosidad-card .equipo-curiosidad{
+    font-size:.84rem;margin-top:.55em;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .curiosidad-card .detalle-curiosidad{font-size:.66rem;}
+  .curiosidad-card .cur-ver{display:none;}
+  .curiosidad-card.ancha{
+    --acento:var(--oro-400);align-items:stretch;justify-content:flex-start;
+    border-color:rgba(227,200,118,.4);
+    background:linear-gradient(170deg,rgba(40,58,32,.95),var(--verde-800) 55%,var(--verde-700));
+  }
+  .curiosidad-card.ancha .cur-ver{display:block;margin-top:auto;padding-top:.6rem;}
+  .cur-puntos{display:flex;justify-content:center;gap:.45rem;margin-top:.8rem;}
+  .cur-punto{width:.5rem;height:.5rem;padding:0;border-radius:50%;border:none;background:var(--linea);cursor:pointer;transition:background .2s ease,transform .2s ease;}
+  .cur-punto.activo{background:var(--oro-400);transform:scale(1.35);}
+
+  @media (max-width:639px){
+    .curiosidades-grid{
+      grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(3,1fr);
+      grid-auto-columns:calc((100% - .6rem) / 2);
+      overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .curiosidades-grid::-webkit-scrollbar{display:none;}
+    .curiosidad-card:nth-child(6n+1){scroll-snap-align:start;}
+    .curiosidad-card.ancha{order:-1;grid-column:span 2;grid-row:span 3;scroll-snap-align:start;padding:1.2rem 1rem;}
+    .curiosidad-card.ancha .pf-top{padding:.7rem 0;}
+    .curiosidad-card.ancha .pf-escudo img{height:2.8rem;max-width:88%;}
+    .curiosidad-card.ancha .pf-top .pf-nombre{font-size:1rem;}
+    .curiosidad-card.ancha .pf-top .pf-pts{font-size:1.15rem;}
+  }
+  @media (min-width:640px){
+    .cur-puntos{display:none;}
+    .curiosidades-grid{grid-template-columns:repeat(4,1fr);gap:.9rem;grid-auto-rows:minmax(176px,auto);}
+    .curiosidad-card.ancha{grid-column:2 / span 2;grid-row:3;}
+    .curiosidad-card .cur-ver{display:block;}
+    .curiosidad-card.ancha .cur-ver{margin-top:auto;}
+  }
+  @media (min-width:1000px){
+    .curiosidades-grid{grid-template-columns:repeat(5,1fr);}
+    .curiosidad-card.ancha{grid-column:3;grid-row:2 / span 2;}
+  }
+  .cur-frase{
+    margin:.8rem 0 .2rem;padding:.55rem .75rem;border-left:3px solid var(--oro-400);border-radius:0 .5rem .5rem 0;
+    background:rgba(227,200,118,.08);font-size:.88rem;line-height:1.45;color:var(--crema-100);
+  }
+  .cp-pos{font-family:'Cinzel',serif;font-size:.6rem;color:var(--oro-300);opacity:.85;margin-left:.3rem;letter-spacing:.04em;}
+  .cima-celda.farol{background:linear-gradient(180deg,#d96a55,#8e2f23);border-color:#d96a55;color:#fff;opacity:1;font-weight:700;}
+
+  /* ---------- Botón ¿Cómo funciona? ---------- */
+  .meta-titulo button{
+    background:linear-gradient(180deg,#f4e2a0,#c9a13e);color:#241a05;border:none;
+    font-weight:700;letter-spacing:.02em;padding:.3em 1.1em;
+    box-shadow:0 0 0 0 rgba(227,200,118,.55),0 6px 16px -6px rgba(0,0,0,.6);
+    animation:latidoBoton 2.6s ease-out 1.2s 3;
+    transition:filter .18s ease,transform .18s ease;
+  }
+  .meta-titulo button:hover{color:#241a05;filter:brightness(1.1);transform:translateY(-1px);}
+  @keyframes latidoBoton{
+    0%{box-shadow:0 0 0 0 rgba(227,200,118,.55),0 6px 16px -6px rgba(0,0,0,.6);}
+    70%{box-shadow:0 0 0 11px rgba(227,200,118,0),0 6px 16px -6px rgba(0,0,0,.6);}
+    100%{box-shadow:0 0 0 0 rgba(227,200,118,0),0 6px 16px -6px rgba(0,0,0,.6);}
+  }
+  @media (prefers-reduced-motion:reduce){ .meta-titulo button{animation:none;} }
+
+  /* ---------- Guía de la liga ---------- */
+  .modal-caja.guia-caja{max-width:640px;text-align:left;}
+  .guia-caja h2{text-align:center;}
+  .guia-caja .eyebrow{text-align:center;}
+  .guia-intro{text-align:center;font-size:1rem;line-height:1.55;color:var(--crema-100);opacity:.92;margin:-.2rem 0 1.3rem;}
+  .guia-titulo{font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.2em;color:var(--oro-300);margin:1.4rem 0 .7rem;}
+  .guia-paso{
+    display:flex;gap:.85rem;align-items:flex-start;padding:.8rem .9rem;margin-bottom:.55rem;
+    border:1px solid var(--linea);border-radius:.8rem;background:rgba(15,42,28,.6);
+  }
+  .guia-num{
+    flex:none;width:1.9rem;height:1.9rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:'Cinzel',serif;font-weight:700;font-size:.9rem;color:#241a05;
+    background:radial-gradient(circle at 35% 30%,#f4e2a0,#c9a13e);
+  }
+  .guia-paso b,.guia-app b{display:block;font-family:'Cinzel',serif;font-size:.92rem;font-weight:600;color:var(--crema-100);line-height:1.3;}
+  .guia-paso span,.guia-app span,.guia-caos span{display:block;font-size:.86rem;line-height:1.5;color:var(--crema-100);opacity:.8;margin-top:.15rem;}
+  .guia-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.6rem;}
+  .guia-chip{
+    display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .55rem;border-radius:2rem;
+    border:1px solid var(--linea);background:rgba(7,15,10,.45);font-size:.72rem;color:var(--crema-100);white-space:nowrap;
+  }
+  .guia-chip b{display:inline;font-family:'Cinzel',serif;font-size:.74rem;color:var(--oro-400);}
+  .guia-chip i{font-style:normal;color:var(--oro-300);opacity:.7;}
+  .guia-caos{
+    margin-top:.8rem;padding:.9rem 1rem;border-radius:.8rem;border:1px solid rgba(227,200,118,.55);
+    background:linear-gradient(160deg,rgba(227,200,118,.14),rgba(227,200,118,.04));
+  }
+  .guia-caos-cab{font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:.14em;color:var(--oro-400);}
+  .guia-apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.55rem;}
+  .guia-app{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem;border:1px solid var(--linea);border-radius:.8rem;background:rgba(15,42,28,.45);}
+  .guia-app-icono{flex:none;font-size:1.35rem;line-height:1.2;}
+  .guia-truco{margin-top:1rem;text-align:center;font-size:.84rem;color:var(--oro-300);}
+  .guia-nota{font-size:.86rem;line-height:1.55;color:var(--crema-100);opacity:.8;margin-bottom:.5rem;}
+
+  /* ---------- Calendario: botón de más jornadas ---------- */
+  .cal-mas{
+    display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;margin:.9rem 0 .2rem;
+    padding:.85rem 1rem;border:none;border-radius:.9rem;cursor:pointer;
+    background:linear-gradient(180deg,#f4e2a0,#c9a13e);color:#241a05;
+    font-family:'Cinzel',serif;font-weight:700;font-size:.92rem;letter-spacing:.04em;
+    box-shadow:0 0 0 0 rgba(227,200,118,.5),0 10px 24px -12px rgba(0,0,0,.7);
+    animation:latidoBoton 2.8s ease-out 1s 3;
+    transition:filter .18s ease,transform .18s ease;
+  }
+  .cal-mas:hover{filter:brightness(1.08);transform:translateY(-1px);}
+  .cal-mas svg{flex:none;transition:transform .25s ease;}
+  @media (prefers-reduced-motion:reduce){ .cal-mas{animation:none;} }
+
+  /* ---------- Tabla puntos fantasy: escudos grandes ---------- */
+  .curiosidades-grid{grid-auto-rows:minmax(186px,auto);}
+  .curiosidad-card.ancha{display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;align-items:stretch;justify-items:stretch;}
+  .curiosidad-card.ancha .pf-cab{margin-bottom:.4rem;}
+  .curiosidad-card.ancha .pf-top{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;padding:.45rem 0 0;}
+  .curiosidad-card.ancha .pf-linea{
+    display:flex;align-items:center;gap:.4rem;width:100%;min-width:0;box-sizing:border-box;
+  }
+  .curiosidad-card.ancha .pf-escudo{
+    display:flex;align-items:center;justify-content:center;min-height:2.5rem;max-height:3rem;
+    overflow:visible;
+  }
+  .curiosidad-card.ancha .pf-escudo img{
+    display:block;position:static;transform:none;width:auto;height:2.8rem;max-width:88%;
+    aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:transparent;
+  }
+  .curiosidad-card.ancha .pf-linea .cur-medalla{flex:none;}
+  .curiosidad-card.ancha .pf-linea .pf-nombre{
+    flex:1 1 0%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .curiosidad-card.ancha .pf-linea .pf-pts{
+    flex:0 0 auto;white-space:nowrap;margin-left:auto;text-align:right;
+  }
+  .curiosidad-card.ancha .pf-top .pf-nombre{font-size:.95rem;}
+  .curiosidad-card.ancha .cur-ver{padding-top:.5rem;margin-top:0;}
 </style>
 </head>
 <body>
@@ -727,9 +1257,15 @@
     <img class="escudo" id="escudoMarca" alt="" hidden>
     <span>LIGA IMPERIUM FANTASY</span>
   </div>
-  <button class="burger" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="acciones-top">
+    <button type="button" class="campana" id="btnAvisos" aria-label="Avisos">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.6 1.9H4.4L6 16.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="campana-punto" id="campanaPunto" hidden></span>
+    </button>
+    <button class="burger" id="btnMenu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
 <nav class="menu" id="menu">
@@ -740,7 +1276,9 @@
     <button class="item" data-goto="curiosidades">Curiosidades</button>
     <button class="item" data-goto="evolucion">Evolución</button>
     <button class="item" id="menuSimulador" data-goto="simulador">Jornada en juego</button>
+    <button class="item" data-goto="calendario">Calendario</button>
     <button class="item" data-goto="historico">Histórico</button>
+    <button class="item" data-goto="comparador">Comparador de equipos</button>
     <button class="item" id="menuInstalar" hidden>Instalar app</button>
     <a class="item" href="https://www.instagram.com/fantasy_imperium/" target="_blank" rel="noopener">Visítanos en Instagram</a>
     <button class="item" disabled>Próximamente</button>
@@ -756,6 +1294,10 @@
   <button type="button" class="tab" id="tabJornada" data-goto="simulador" aria-label="Jornada en juego">
     <svg viewBox="0 0 24 24" width="21" height="21" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.6v4.7l3.2 1.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Jornada</span>
+  </button>
+  <button type="button" class="tab" data-goto="calendario" aria-label="Calendario">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none"><rect x="4" y="5.5" width="16" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M4 10h16M9 3.8v3.4M15 3.8v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Calendario</span>
   </button>
   <button type="button" class="tab" data-goto="historico" aria-label="Histórico">
     <svg viewBox="0 0 24 24" width="21" height="21" fill="none"><path d="M4 5v5h5M4.6 14a8 8 0 1 0 1.8-8.4L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -791,10 +1333,10 @@
 </section>
 
 <div class="modal-fondo" id="modalReglas">
-  <div class="modal-caja">
+  <div class="modal-caja guia-caja">
     <button type="button" class="modal-cerrar" id="btnCerrarReglas" aria-label="Cerrar">×</button>
     <div class="eyebrow">LIGA IMPERIUM FANTASY</div>
-    <h2>¿Cómo funciona la liga?</h2>
+    <h2>Así funciona la liga</h2>
     <div id="textoReglas"></div>
   </div>
 </div>
@@ -820,6 +1362,31 @@
       <li>Pulsa <b>"Añadir"</b>. ¡Listo! Tendrás el icono como cualquier otra app.</li>
     </ol>
     <div class="nota-ios">En iPhone no se puede instalar con un solo toque: es cosa de Apple.</div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modalAvisos">
+  <div class="modal-caja ficha cur">
+    <button type="button" class="modal-cerrar" id="btnCerrarAvisos" aria-label="Cerrar">×</button>
+    <div class="eyebrow">LIGA IMPERIUM FANTASY</div>
+    <h2>Avisos</h2>
+    <div id="avPermiso"></div>
+    <div class="av-lista" id="avLista"></div>
+  </div>
+</div>
+
+<div class="modal-fondo" id="modalCuriosidad">
+  <div class="modal-caja ficha cur">
+    <button type="button" class="modal-cerrar" id="btnCerrarCuriosidad" aria-label="Cerrar">×</button>
+    <div class="cur-cabecera">
+      <div class="cur-icono" id="curIcono"></div>
+      <div>
+        <div class="cur-titulo" id="curTitulo"></div>
+        <div class="cur-sub-cab" id="curSub"></div>
+      </div>
+    </div>
+    <div id="curCuerpo"></div>
+    <div class="cur-nota" id="curNota"></div>
   </div>
 </div>
 
@@ -860,6 +1427,7 @@
     <h2>Curiosidades de la temporada</h2>
   </div>
   <div class="curiosidades-grid" id="contenedorCuriosidades"></div>
+  <div class="cur-puntos" id="curPuntos"></div>
 </section>
 
 <section class="seccion" id="evolucion">
@@ -883,6 +1451,21 @@
     <p id="descSim">Introduce los puntos fantasy que crees que hará cada equipo y mira cómo se mueve la tabla en directo.</p>
   </div>
   <div id="contenedorSimulador"></div>
+  <div class="prediccion" id="contenedorPrediccion"></div>
+</section>
+
+<section class="seccion" id="calendario">
+  <div class="seccion-cabecera">
+    <div class="eyebrow">LO QUE VIENE</div>
+    <h2>Calendario</h2>
+    <p>Todas las jornadas de la temporada, empezando por las que quedan por jugar.</p>
+  </div>
+  <div class="cal-controles">
+    <select id="calEquipo" aria-label="Filtrar por equipo"></select>
+    <button type="button" class="cal-toggle" id="calToggle" aria-pressed="false"></button>
+  </div>
+  <div class="cal-nota" id="calNota" hidden></div>
+  <div class="cal-lista" id="listaCalendario"></div>
 </section>
 
 <section class="seccion" id="historico">
@@ -895,6 +1478,24 @@
     <select id="selectorJornada"></select>
   </div>
   <div class="linea-tiempo" id="listaJornadas"></div>
+</section>
+
+<section class="seccion" id="comparador">
+  <div class="seccion-cabecera">
+    <div class="eyebrow">CARA A CARA</div>
+    <h2>Comparador de equipos</h2>
+    <p>Elige dos equipos y mira quién va mejor, cómo les ha ido cuando se han enfrentado y qué ha hecho cada uno en cada jornada.</p>
+  </div>
+  <div class="cmp">
+    <div class="cmp-selectores">
+      <select id="cmpA" aria-label="Primer equipo"></select>
+      <button type="button" class="cmp-swap" id="cmpIntercambiar" aria-label="Intercambiar equipos">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M7 4 3.5 7.5 7 11M3.5 7.5H18M17 13l3.5 3.5L17 20M20.5 16.5H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <select id="cmpB" aria-label="Segundo equipo"></select>
+    </div>
+    <div id="cmpContenido"></div>
+  </div>
 </section>
 
 <footer>
@@ -926,20 +1527,18 @@ LIGA_READY.then(() => {
     });
   });
 
-  // -- Resalta en la barra inferior la sección que se está viendo --
   (function observarSeccionActiva(){
     const tabbar = document.getElementById('tabbar');
-    const mapa = { clasificacion:'clasificacion', podio:'clasificacion', curiosidades:'clasificacion', evolucion:'clasificacion', simulador:'simulador', historico:'historico' };
+    const mapa = { clasificacion:'clasificacion', podio:'clasificacion', curiosidades:'clasificacion', evolucion:'clasificacion', simulador:'simulador', calendario:'calendario', historico:'historico', comparador:'mas' };
     const botones = {};
     tabbar.querySelectorAll('[data-goto]').forEach(b=> botones[b.dataset.goto] = b);
+    botones.mas = document.getElementById('tabMas');
     const secciones = Object.keys(mapa).map(id=>({ id, el: document.getElementById(id) })).filter(s=>s.el);
     if(!secciones.length) return;
 
     let pendiente = false;
     function actualizar(){
       pendiente = false;
-      // Si ya no se puede bajar más (la última sección es corta y nunca
-      // llega a tocar la línea de activación), se da por vista igualmente.
       const cercaDelFinal = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 30);
       let activa = secciones[0];
       if(cercaDelFinal){
@@ -970,16 +1569,12 @@ LIGA_READY.then(() => {
     return r || String(n);
   }
 
-  // Paleta para el gráfico de evolución: colores bien distinguibles entre
-  // sí sobre fondo oscuro (no tienen por qué ser dorado/verde imperial,
-  // aquí lo que importa es que cada equipo se reconozca a simple vista).
   const PALETA_EVOLUCION = [
     '#e3c876', '#e07a67', '#7fb3e0', '#c98fe0', '#8fc97f',
     '#e0a867', '#67d0c9', '#e0679a', '#a8c967', '#9a8fe0',
     '#e05f5f', '#5fc9e0',
   ];
 
-  // -- Flecha de "seguir bajando" al pie de la clasificación --
   const scrollHint = document.getElementById('scrollHint');
   function irSiguienteSeccion(){
     document.getElementById('podio').scrollIntoView({behavior:'smooth'});
@@ -989,7 +1584,6 @@ LIGA_READY.then(() => {
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); irSiguienteSeccion(); }
   });
 
-  // -- "¿Cómo funciona la liga?" (ventana emergente) --
   const modalReglas = document.getElementById('modalReglas');
   function abrirReglas(){ modalReglas.classList.add('abierto'); }
   function cerrarReglas(){ modalReglas.classList.remove('abierto'); }
@@ -997,14 +1591,7 @@ LIGA_READY.then(() => {
   document.getElementById('btnCerrarReglas').addEventListener('click', cerrarReglas);
   modalReglas.addEventListener('click', e=>{ if(e.target === modalReglas) cerrarReglas(); });
 
-  // -- Ficha de equipo (ventana emergente con escudo grande, mánager,
-  //    estadísticas y el registro de partidos jugados) --
   const modalFicha = document.getElementById('modalFicha');
-  // -- Celebración cuando cambia el líder --
-  // Cada visitante guarda en su propio navegador quién era el líder la
-  // última vez que entró. Si al volver es otro (y ya hay partidos jugados),
-  // se celebra UNA vez y se actualiza lo guardado, así que no se repite en
-  // visitas siguientes. Solo mira datos reales, nunca el simulador.
   function lanzarConfeti(){
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = document.createElement('canvas');
@@ -1058,7 +1645,7 @@ LIGA_READY.then(() => {
   function comprobarNuevoLider(seasonKey, table, imgSrc){
     let pjTotal = 0;
     for(const n in table) pjTotal += table[n].pj;
-    if(!pjTotal) return; // temporada sin partidos: el "líder" no significa nada aún
+    if(!pjTotal) return;
     const lider = sortedStandings(table)[0].name;
     const clave = 'liga_imperium_lider_' + seasonKey;
     let previo = null;
@@ -1069,11 +1656,74 @@ LIGA_READY.then(() => {
     }
   }
 
-  // Pila de navegación dentro de la ficha: permite entrar a la ficha de un
-  // rival desde dentro de otra ficha y volver atrás paso a paso con el
-  // botón "Volver", igual que iría abriendo páginas relacionadas una tras
-  // otra. Pulsar sobre el equipo que ya se está viendo no hace nada (no
-  // tiene sentido apilarlo encima de sí mismo).
+  let curActuales = [];
+  const modalCur = document.getElementById('modalCuriosidad');
+  const curCuerpo = document.getElementById('curCuerpo');
+
+  function abrirCuriosidad(i){
+    const t = curActuales[i];
+    if(!t) return;
+    document.getElementById('curIcono').textContent = t.icono;
+    document.getElementById('curTitulo').textContent = t.titulo;
+    document.getElementById('curSub').textContent = t.sub;
+    document.getElementById('curNota').textContent = t.nota;
+    curCuerpo.innerHTML = t.filas.join('');
+    modalCur.querySelector('.modal-caja').scrollTop = 0;
+    modalCur.classList.add('abierto');
+  }
+  function cerrarCuriosidad(){ modalCur.classList.remove('abierto'); }
+
+  function alternarFila(cab){
+    const fila = cab.closest('.cur-fila');
+    const abrir = !fila.classList.contains('abierto');
+    fila.classList.toggle('abierto', abrir);
+    cab.setAttribute('aria-expanded', String(abrir));
+  }
+  function mostrarTip(el){
+    const wrap = el.closest('.mb');
+    if(!wrap) return;
+    wrap.querySelector('.mb-cap').textContent = el.dataset.tip;
+    wrap.querySelectorAll('[data-tip].sel').forEach(x => x.classList.remove('sel'));
+    el.classList.add('sel');
+  }
+
+  document.getElementById('btnCerrarCuriosidad').addEventListener('click', cerrarCuriosidad);
+  modalCur.addEventListener('click', e=>{
+    if(e.target === modalCur){ cerrarCuriosidad(); return; }
+    if(e.target.closest('[data-team]')) return;
+    const cab = e.target.closest('.cur-cab-fila');
+    if(cab){ alternarFila(cab); return; }
+    const tip = e.target.closest('[data-tip]');
+    if(tip) mostrarTip(tip);
+  });
+  modalCur.addEventListener('mouseover', e=>{
+    const tip = e.target.closest('[data-tip]');
+    if(tip) mostrarTip(tip);
+  });
+  modalCur.addEventListener('focusin', e=>{
+    const tip = e.target.closest('[data-tip]');
+    if(tip) mostrarTip(tip);
+  });
+  modalCur.addEventListener('keydown', e=>{
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cur-cab-fila')){
+      e.preventDefault();
+      alternarFila(e.target);
+    }
+  });
+
+  const gridCuriosidades = document.getElementById('contenedorCuriosidades');
+  gridCuriosidades.addEventListener('click', e=>{
+    if(e.target.closest('[data-team]')) return;
+    const card = e.target.closest('[data-cur]');
+    if(card) abrirCuriosidad(Number(card.dataset.cur));
+  });
+  gridCuriosidades.addEventListener('keydown', e=>{
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    if(!e.target.classList.contains('curiosidad-card')) return;
+    e.preventDefault();
+    abrirCuriosidad(Number(e.target.dataset.cur));
+  });
+
   let fichaStack = [];
 
   function cerrarFicha(){
@@ -1093,15 +1743,13 @@ LIGA_READY.then(() => {
 
   document.addEventListener('keydown', e=>{
     if(e.key !== 'Escape') return;
-    cerrarFicha();
+    if(modalFicha.classList.contains('abierto')){ cerrarFicha(); return; }
+    cerrarAvisos();
+    cerrarCuriosidad();
     cerrarReglas();
     cerrarInstalarIOS();
   });
 
-  // Temporadas (en orden cronológico inverso: la más reciente primero) en
-  // las que este equipo tiene datos, ya sea porque estaba en la plantilla,
-  // porque tiene fila en la clasificación de esa temporada, o porque jugó
-  // algún partido registrado en el histórico de esa temporada.
   function temporadasConEquipo(nombre){
     return Object.keys(LIGA_DATA.seasons).filter(k=>{
       const s = LIGA_DATA.seasons[k];
@@ -1131,9 +1779,6 @@ LIGA_READY.then(() => {
       ['P', data.p], ['GF', data.gf], ['GC', data.gc], ['DG', (dg>0?'+':'')+dg],
     ].map(([label,val])=>`<div class="stat-mini"><b>${val}</b><span>${label}</span></div>`).join('');
 
-    // Recopila los partidos de este equipo en esta temporada (función
-    // compartida con las estadísticas curiosas), en orden cronológico
-    // inverso (el más reciente arriba), igual que el histórico general.
     const partidos = partidosDeEquipo(s.history, nombre).reverse();
 
     const cont = document.getElementById('fichaPartidos');
@@ -1164,8 +1809,6 @@ LIGA_READY.then(() => {
     }).join('');
   }
 
-  // Pinta la ficha para un equipo+temporada concretos, sin tocar la pila
-  // (la pila la gestionan abrirFicha/btnVolverFicha antes de llamar a esto).
   function pintarFicha(nombre, seasonKey){
     const opciones = temporadasConEquipo(nombre);
     const sel = document.getElementById('fichaTemporada');
@@ -1175,17 +1818,11 @@ LIGA_READY.then(() => {
     renderFichaTemporada(nombre, sel.value);
     sel.onchange = () => {
       renderFichaTemporada(nombre, sel.value);
-      // La temporada que se está viendo también se actualiza en la cima
-      // de la pila, para que "Volver" conserve la temporada correcta.
       if(fichaStack.length) fichaStack[fichaStack.length - 1].seasonKey = sel.value;
     };
     btnVolverFicha.hidden = fichaStack.length <= 1;
   }
 
-  // apilar=true: se abre desde dentro de otra ficha (pulsando un rival) y
-  // se apila para poder volver. apilar=false (o se omite): apertura "fresca"
-  // desde fuera de la ficha (tabla, podio, curiosidades...), que reinicia
-  // la pila entera.
   function abrirFicha(nombre, seasonOrigen, apilar){
     const opciones = temporadasConEquipo(nombre);
     if(!opciones.length) return;
@@ -1195,20 +1832,13 @@ LIGA_READY.then(() => {
       fichaStack = [{ nombre, seasonKey }];
     } else {
       const cima = fichaStack[fichaStack.length - 1];
-      if(cima && cima.nombre === nombre) return; // ya se está viendo este equipo: no hacer nada
+      if(cima && cima.nombre === nombre) return;
       fichaStack.push({ nombre, seasonKey });
     }
     pintarFicha(nombre, seasonKey);
     modalFicha.classList.add('abierto');
   }
 
-  // Un único listener para TODA la página: cualquier cosa marcada con
-  // data-team (filas de la tabla, puestos del podio, tarjetas de
-  // curiosidades, equipos del simulador, partidos del histórico, el rival
-  // dentro de otra ficha...) abre la ficha de ese equipo al pulsarla o al
-  // activarla con el teclado (Enter/Espacio). Si el click viene de DENTRO
-  // del propio modal de ficha, se apila (para poder volver); si viene de
-  // cualquier otro sitio, se abre "fresca" y resetea la pila.
   let temporadaVisible = LIGA_DATA.currentSeason;
   function manejarClickEquipo(e){
     const el = e.target.closest('[data-team]');
@@ -1224,7 +1854,6 @@ LIGA_READY.then(() => {
     manejarClickEquipo(e);
   });
 
-  // -- "Actualizado hace X días" (no depende de la temporada activa) --
   (function pintarActualizado(){
     const el = document.getElementById('actualizadoHace');
     if(!LIGA_DATA.actualizado) { el.remove(); return; }
@@ -1238,11 +1867,6 @@ LIGA_READY.then(() => {
     el.textContent = texto;
   })();
 
-  // Construye la tabla que se pinta a partir de los equipos ACTUALES de la
-  // temporada (nunca de lo que traiga `standings`): así, un equipo nuevo que
-  // se te olvidó sumar al JSON pegado aparece con todo a 0 en vez de
-  // desaparecer, y un equipo viejo que ya no está en la plantilla no se
-  // queda como una fila fantasma si sigue en el JSON pegado por descuido.
   function tablaCompleta(teams, standings){
     const origen = standings || {};
     const t = {};
@@ -1258,7 +1882,6 @@ LIGA_READY.then(() => {
     temporadaVisible = key;
     function teamImg(name){ return (teams[name] && teams[name].img) ? teams[name].img : ''; }
 
-    // -- Cabecera / icono de marca --
     if(season.icon){
       document.getElementById('escudoMarca').src = season.icon;
       document.getElementById('escudoMarca').hidden = false;
@@ -1282,11 +1905,41 @@ LIGA_READY.then(() => {
     actualizarFondo();
     window.addEventListener('resize', actualizarFondo);
 
-    // -- "¿Cómo funciona la liga?" --
     const textoReglas = document.getElementById('textoReglas');
-    textoReglas.innerHTML = (season.reglas || []).map(p => `<p>${p}</p>`).join('');
+    const rangos = CONVERSION.map(c => `<span class="guia-chip"><b>${c.max === Infinity ? c.min + '+' : c.min === c.max ? c.min : c.min + '–' + c.max}</b> pts<i>→</i>${c.goles} ${c.goles === 1 ? 'gol' : 'goles'}</span>`).join('');
+    const notas = (season.reglas || []).filter(Boolean);
+    const apps = [
+      ['🏅', 'Clasificación y podio', 'Toca cualquier equipo para abrir su ficha.'],
+      ['🎴', 'Curiosidades', 'Récords de la liga. Pulsa uno y verás su top 3.'],
+      ['📈', 'Evolución', 'Cómo suben y bajan los equipos jornada a jornada.'],
+      ['🎮', 'Jornada en juego', 'Pon puntos y mira cómo se mueve la tabla. La proyección calcula cómo puede acabar la liga y qué necesita cada equipo.'],
+      ['🗓️', 'Calendario', 'Todos los cruces, de la jornada actual hasta el final.'],
+      ['📜', 'Histórico', 'Cada jornada ya jugada, con sus resultados.'],
+      ['⚖️', 'Comparador', 'Dos equipos cara a cara. Está en el menú ☰.'],
+      ['🔔', 'Avisos', 'La campana te cuenta cuándo hay jornada nueva.'],
+      ['📲', 'Instalar', 'Añádela a la pantalla de inicio y se abre como una app.'],
+    ];
+    textoReglas.innerHTML = `
+      <div class="guia">
+        <div class="guia-intro">Una liga entre amigos donde los puntos del fantasy se convierten en goles y cada jornada se juega como un partido de verdad.</div>
 
-    // -- Clasificación --
+        <div class="guia-titulo">LA LIGA EN 4 PASOS</div>
+        <div class="guia-paso"><div class="guia-num">1</div><div><b>Cada equipo suma puntos fantasy</b><span>En cada jornada, con los jugadores que ha alineado.</span></div></div>
+        <div class="guia-paso"><div class="guia-num">2</div><div><b>Los puntos se convierten en goles</b><span>Cuantos más puntos, más goles, hasta un máximo de 7.</span><div class="guia-chips">${rangos}</div></div></div>
+        <div class="guia-paso"><div class="guia-num">3</div><div><b>Los goles deciden el partido</b><span>Cada equipo se enfrenta a otro y gana quien marque más: 3 puntos por victoria, 1 por empate y 0 por derrota.</span></div></div>
+        <div class="guia-paso"><div class="guia-num">4</div><div><b>La tabla manda</b><span>Se ordena por puntos. Si hay empate, decide la diferencia de goles; luego los goles a favor y, por último, las victorias.</span></div></div>
+
+        <div class="guia-caos">
+          <div class="guia-caos-cab">⚡ JORNADAS 37 Y 38: MODO CAOS</div>
+          <span>Aquí no hay rivales: todos compiten a la vez. Los puntos fantasy se dividen entre 10 (sin decimales) y esa cifra se suma directa a la tabla. Con 98 puntos fantasy ganas 9 de golpe, así que una sola jornada puede dar la vuelta a la liga.</span>
+        </div>
+
+        <div class="guia-titulo">QUÉ HAY EN LA APP</div>
+        <div class="guia-apps">${apps.map(a => `<div class="guia-app"><div class="guia-app-icono">${a[0]}</div><div><b>${a[1]}</b><span>${a[2]}</span></div></div>`).join('')}</div>
+        <div class="guia-truco">💡 Casi todos los nombres de equipo se pueden tocar para ver su ficha.</div>
+        ${notas.length ? `<div class="guia-titulo">NOTAS DE ESTA TEMPORADA</div>${notas.map(p => `<div class="guia-nota">${p}</div>`).join('')}` : ''}
+      </div>`;
+
     let primerRenderTabla = true;
     function renderPodio(table){
       const top3 = sortedStandings(table).slice(0,3);
@@ -1307,165 +1960,543 @@ LIGA_READY.then(() => {
       cont.innerHTML = top3.map((f,i)=>puesto(f,i)).join('');
     }
 
-    function renderCuriosidades(tablaObjeto){ 
-      const cont = document.getElementById('contenedorCuriosidades'); 
-      const history = season.history || []; 
-      const tarjetas = []; 
-
-      // `tablaObjeto` es un objeto {nombreEquipo: {pts,pj,g,...}}, no un
-      // array — por eso aquí abajo hacía falta convertirlo antes de poder
-      // usar .map()/.filter() sobre él (si no, "table.map is not a
-      // function" y la sección se queda vacía, que es justo lo que pasaba).
-      const table = Object.entries(tablaObjeto).map(([nombre, datos]) => ({ nombre, ...datos }));
-
-      // Desempate oficial de la clasificación:
-      // PTS -> DG -> GF -> Victorias -> alfabético
-      function desempatarEquipos(equipos){
-        return [...equipos].sort((a, b) => {
-          if (b.pts !== a.pts) return b.pts - a.pts;
-
-          const dgA = a.gf - a.gc;
-          const dgB = b.gf - b.gc;
-          if (dgB !== dgA) return dgB - dgA;
-
-          if (b.gf !== a.gf) return b.gf - a.gf;
-          if (b.g !== a.g) return b.g - a.g;
-
-          return a.nombre.localeCompare(b.nombre, 'es');
-        })[0];
-      }
-
-      // ⚽ MEJOR ATAQUE
-      const maxGF = Math.max(...table.map(e => e.gf));
-      const candidatosAtaque = table.filter(e => e.gf === maxGF);
-      const ataque = desempatarEquipos(candidatosAtaque);
-
-      if(ataque) {
-        tarjetas.push({
-          icono:'⚽',
-          label:'Mejor ataque',
-          valor:`${ataque.gf} goles`,
-          equipo:ataque.nombre
-        });
-      }
-
-      // 🛡️ MEJOR DEFENSA
-      const minGC = Math.min(...table.map(e => e.gc));
-      const candidatosDefensa = table.filter(e => e.gc === minGC);
-      const defensa = desempatarEquipos(candidatosDefensa);
-
-      if(defensa) {
-        tarjetas.push({
-          icono:'🛡️',
-          label:'Mejor defensa',
-          valor:`${defensa.gc} goles encajados`,
-          equipo:defensa.nombre
-        });
-      }
-
-      // 🏆 MÁS VICTORIAS
-      const maxG = Math.max(...table.map(e => e.g));
-      const candidatosVictorias = table.filter(e => e.g === maxG);
-      const victorias = desempatarEquipos(candidatosVictorias);
-
-      if(victorias && victorias.g > 0) {
-        tarjetas.push({
-          icono:'🏆',
-          label:'Más victorias',
-          valor:victorias.g,
-          equipo:victorias.nombre
-        });
-      }
-
-      // 🤝 MÁS EMPATES (esta y las 2 siguientes se habían quedado fuera sin
-      // querer al reescribir el bloque entero de tarjetas — las recupero)
-      const empates = extremoPorCampo(tablaObjeto, 'e', true);
-      if(empates && empates.valor > 0) tarjetas.push({icono:'🤝', label:'Más empates', valor:empates.valor, equipo:empates.nombre});
-
-      // 🔥 RACHA GANADORA
-      const racha = rachaVictoriasMaxima(history, teams);
-      if(racha) tarjetas.push({icono:'🔥', label:'Racha ganadora', valor:`${racha.valor} victorias seguidas`, equipo:racha.nombre});
-
-      // 🧤 MÁS PORTERÍAS A CERO
-      const porteriasCero = table.map(equipo => {
-        const partidos = partidosDeEquipo(history, equipo.nombre);
-
-        const cero = partidos.filter(p =>
-          !p.caos && p.ajeno === 0
-        ).length;
-
-        return {
-          ...equipo,
-          porteriasCero: cero
-        };
-      });
-
-      const maxPorteriasCero = Math.max(
-        ...porteriasCero.map(e => e.porteriasCero)
-      );
-
-      const candidatosPorteriasCero =
-        porteriasCero.filter(e => e.porteriasCero === maxPorteriasCero);
-
-      const mejorPorteriaCero =
-        desempatarEquipos(candidatosPorteriasCero);
-
-      if(mejorPorteriaCero && mejorPorteriaCero.porteriasCero > 0) {
-        tarjetas.push({
-          icono:'🧤',
-          label:'Más porterías a cero',
-          valor:mejorPorteriaCero.porteriasCero,
-          equipo:mejorPorteriaCero.nombre
-        });
-      }
-
-      // 🎯 MEJOR DIFERENCIA DE GOLES
-      const tablaDG = table.map(e => ({
-        ...e,
-        dg: e.gf - e.gc
-      }));
-
-      const maxDG = Math.max(...tablaDG.map(e => e.dg));
-      const candidatosDG = tablaDG.filter(e => e.dg === maxDG);
-
-      const mejorDG = desempatarEquipos(candidatosDG);
-
-      if(mejorDG) {
-        tarjetas.push({
-          icono:'🎯',
-          label:'Mejor diferencia de goles',
-          valor:mejorDG.dg > 0 ? `+${mejorDG.dg}` : mejorDG.dg,
-          equipo:mejorDG.nombre
-        });
-      }
-
-      // 💥 GOLEADA DE LA TEMPORADA (también recuperada)
-      const goleada = goleadaMasAbultada(history);
-      if(goleada) tarjetas.push({
-        icono:'💥', label:'Goleada de la temporada',
-        valor:`${goleada.gHome} - ${goleada.gAway}`,
-        equipoHome: goleada.home, equipoAway: goleada.away,
-        detalle:`Jornada ${goleada.jornada}`,
-      });
-
-      if(!tarjetas.length){ 
-        cont.innerHTML = '<div class="ficha-vacio">Todavía no hay suficientes partidos jugados para sacar curiosidades.</div>'; 
-        return; 
-      } 
-
-      cont.innerHTML = tarjetas.map(t => `
-        <div class="curiosidad-card">
-          <div class="icono-curiosidad">${t.icono}</div>
-          <div class="valor-curiosidad">${t.valor}</div>
-          <div class="label-curiosidad">${t.label}</div>
-          ${t.equipoHome
-            ? `<div class="equipo-curiosidad"><span class="equipo-clicable" data-team="${t.equipoHome}" tabindex="0" role="button">${t.equipoHome}</span> vs <span class="equipo-clicable" data-team="${t.equipoAway}" tabindex="0" role="button">${t.equipoAway}</span></div>`
-            : `<div class="equipo-curiosidad equipo-clicable" data-team="${t.equipo}" tabindex="0" role="button">${t.equipo}</div>`}
-          ${t.detalle ? `<div class="detalle-curiosidad">${t.detalle}</div>` : ''}
-        </div>`).join('');
+    function prepararPaginas(cont, total){
+      const puntos = document.getElementById('curPuntos');
+      if(!puntos) return;
+      const paginas = 1 + Math.ceil(Math.max(0, total - 1) / 6);
+      puntos.innerHTML = Array.from({ length: paginas }, (_, i) => `<button type="button" class="cur-punto" data-pagina="${i}" aria-label="Página ${i + 1}"></button>`).join('');
+      const marcar = () => {
+        const ancho = cont.scrollWidth / paginas;
+        const actual = Math.min(paginas - 1, Math.round(cont.scrollLeft / ancho));
+        puntos.querySelectorAll('.cur-punto').forEach((p, i) => p.classList.toggle('activo', i === actual));
+      };
+      cont.onscroll = marcar;
+      puntos.onclick = e => {
+        const p = e.target.closest('[data-pagina]');
+        if(p) cont.scrollTo({ left: Number(p.dataset.pagina) * (cont.scrollWidth / paginas), behavior: 'smooth' });
+      };
+      marcar();
     }
 
-    // -- Evolución de posiciones (histórico, no cambia con el simulador) --
+    function renderCuriosidades(tablaObjeto){
+      const cont = document.getElementById('contenedorCuriosidades');
+      const history = season.history || [];
+
+      if(!history.some(j => j.type !== 'caos' && j.matches.length)){
+        curActuales = [];
+        cont.innerHTML = '<div class="ficha-vacio">Todavía no hay suficientes partidos jugados para sacar curiosidades.</div>';
+        return;
+      }
+
+      const ordenTabla = sortedStandings(tablaObjeto).map(f => f.name);
+      const puesto = n => ordenTabla.indexOf(n);
+      const nombres = Object.keys(tablaObjeto);
+      const jugados = n => partidosDeEquipo(history, n).filter(p => !p.caos);
+      const resultado = p => p.propio > p.ajeno ? 'victoria' : p.propio < p.ajeno ? 'derrota' : 'empate';
+      const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const coma = x => String(x).replace('.', ',');
+      const signo = n => n > 0 ? `+${n}` : String(n);
+      const pl = (n, uno, varios) => n === 1 ? uno : varios;
+      const media = (total, n) => coma(n ? (total / n).toFixed(1) : '0');
+
+      const NOTA_EQUIPO = 'En caso de empate, va primero el equipo mejor clasificado en la tabla.';
+
+      /* ---------- piezas de HTML ---------- */
+      const enlaceEquipo = n => `<span class="equipo-clicable" data-team="${esc(n)}" tabindex="0" role="button">${esc(n)}</span>`;
+      const flecha = '<svg class="cur-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function cabeceraEquipo(n, sub){
+        return `<img class="cur-escudo" src="${teamImg(n)}" alt="" onerror="this.style.visibility='hidden'">
+          <div class="cur-txt"><div class="cur-nombre">${enlaceEquipo(n)}</div><div class="cur-sub">${sub}</div></div>`;
+      }
+      function cabeceraPartido(m, sub){
+        return `<div class="cur-txt"><div class="cur-nombre">${enlaceEquipo(m.home)} <span class="cur-vs">vs</span> ${enlaceEquipo(m.away)}</div><div class="cur-sub">${sub}</div></div>`;
+      }
+      function filaTop(i, cabecera, valor, unidad, detalle){
+        return `
+          <div class="cur-fila ${i === 0 ? 'abierto' : ''}" style="animation-delay:${i * 70}ms">
+            <div class="cur-cab-fila" tabindex="0" role="button" aria-expanded="${i === 0}">
+              <div class="cur-medalla m${i + 1}">${romano(i + 1)}</div>
+              <div class="cur-quien">${cabecera}</div>
+              <div class="cur-valor"><b>${valor}</b><small>${unidad}</small></div>
+              ${flecha}
+            </div>
+            <div class="cur-detalle"><div class="cur-detalle-inner"><div class="cur-cuerpo">${detalle}</div></div></div>
+          </div>`;
+      }
+
+      const bloque = (titulo, html) => `<div class="cur-bt">${titulo}</div>${html}`;
+      const leyendaRes = '<div class="mb-leyenda"><span><i class="v"></i>Victoria</span><span><i class="e"></i>Empate</span><span><i class="d"></i>Derrota</span></div>';
+      const AYUDA_BARRAS = 'Toca o pasa el ratón por una barra';
+
+      function filaPartido(p){
+        return `<div class="cur-partido">
+          <span class="cp-j">J${p.jornada}</span>
+          <span class="cp-rival">vs ${enlaceEquipo(p.rival)}</span>
+          <span class="cp-res ${resultado(p)}">${p.propio} - ${p.ajeno}</span>
+        </div>`;
+      }
+      const listaPartidos = (ps, clase = '') =>
+        ps.length ? `<div class="cur-partidos ${clase}">${ps.map(filaPartido).join('')}</div>` : '<div class="ficha-vacio">Ninguno todavía.</div>';
+
+      function barras(items, { min = 0, max = 7 } = {}){
+        const lo = Math.min(min, ...items.map(i => i.v));
+        const hi = Math.max(max, ...items.map(i => i.v));
+        const rango = (hi - lo) || 1;
+        const n = items.length;
+        const cols = items.map(it => {
+          const a = (Math.min(it.v, 0) - lo) / rango * 100;
+          const b = (Math.max(it.v, 0) - lo) / rango * 100;
+          return `<button type="button" class="mb-col ${it.cls}" data-tip="${esc(it.tip)}" aria-label="${esc(it.tip)}"><span class="mb-barra" style="bottom:${a.toFixed(1)}%;height:${(b - a).toFixed(1)}%"></span></button>`;
+        }).join('');
+        const eje = items.map(it => `<span>${(n <= 14 || it.j % 5 === 0) ? it.j : ''}</span>`).join('');
+        const cero = lo < 0 ? `<div class="mb-cero" style="bottom:${(-lo / rango * 100).toFixed(1)}%"></div>` : '';
+        return `<div class="mb"><div class="mb-grafico">${cero}<div class="mb-cols">${cols}</div></div><div class="mb-eje">${eje}</div><div class="mb-cap" aria-live="polite">${AYUDA_BARRAS}</div></div>`;
+      }
+
+      const tarjetas = [];
+
+      /* ---------- rankings de equipos ---------- */
+      function topEquipos(valorDe, { menor = false, minimo = null } = {}){
+        return nombres
+          .map(nombre => ({ nombre, ...valorDe(nombre) }))
+          .filter(e => minimo === null || e.valor >= minimo)
+          .sort((a, b) => (menor ? a.valor - b.valor : b.valor - a.valor) || puesto(a.nombre) - puesto(b.nombre))
+          .slice(0, 3);
+      }
+
+      function anadirEquipos(c){
+        if(!c.top.length) return;
+        tarjetas.push({
+          icono: c.icono, label: c.label, criterio: c.criterio, tono: c.tono, titulo: c.titulo, sub: c.sub, nota: NOTA_EQUIPO,
+          card: { valor: c.valorCard(c.top[0]), equipo: c.top[0].nombre },
+          filas: c.top.map((e, i) => filaTop(i, cabeceraEquipo(e.nombre, c.subFila(e)), c.valorFila(e), c.unidad(e), (c.frase ? `<div class="cur-frase">${c.frase(e)}</div>` : '') + c.detalle(e))),
+        });
+      }
+
+      const tablaDe = (n, k) => tablaObjeto[n][k];
+      const ajustesRes = p => ({ j: p.jornada, cls: resultado(p) });
+
+      anadirEquipos({
+        icono: '⚽', label: 'Artillería pesada', criterio: 'más goles marcados', tono: 'oro', titulo: 'Artillería pesada', sub: 'Los equipos que más goles han marcado.',
+        frase: e => `${e.nombre} promedia ${media(e.valor, jugados(e.nombre).length)} goles por partido.`,
+        top: topEquipos(n => ({ valor: tablaDe(n, 'gf') })),
+        valorCard: e => `${e.valor} goles`,
+        subFila: e => { const k = jugados(e.nombre).length; return `${k} partidos · ${media(e.valor, k)} por partido`; },
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'gol', 'goles'),
+        detalle: e => bloque('Goles marcados por jornada', barras(jugados(e.nombre).map(p => ({
+          ...ajustesRes(p), v: p.propio,
+          tip: `J${p.jornada} · vs ${p.rival} · ${p.propio} - ${p.ajeno} · ${p.propio} ${pl(p.propio, 'gol', 'goles')}`,
+        })))) + leyendaRes,
+      });
+
+      anadirEquipos({
+        icono: '🛡️', label: 'El muro', criterio: 'menos goles encajados', tono: 'oliva', titulo: 'El muro', sub: 'Los equipos que menos goles han encajado.',
+        frase: e => `Solo encaja ${media(e.valor, jugados(e.nombre).length)} goles por partido.`,
+        top: topEquipos(n => ({ valor: tablaDe(n, 'gc') }), { menor: true }),
+        valorCard: e => `${e.valor} goles encajados`,
+        subFila: e => { const k = jugados(e.nombre).length; return `${k} partidos · ${media(e.valor, k)} por partido`; },
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'gol encajado', 'goles encajados'),
+        detalle: e => {
+          const ps = jugados(e.nombre);
+          return bloque('Goles encajados por jornada', barras(ps.map(p => ({
+            ...ajustesRes(p), v: p.ajeno,
+            tip: `J${p.jornada} · vs ${p.rival} · ${p.ajeno === 0 ? 'portería a cero' : `encajó ${p.ajeno}`}`,
+          })))) + leyendaRes + bloque('Partidos en los que le marcaron', listaPartidos(ps.filter(p => p.ajeno > 0)));
+        },
+      });
+
+      anadirEquipos({
+        icono: '🏆', label: 'Máquina de ganar', criterio: 'más victorias', tono: 'oro', titulo: 'Máquina de ganar', sub: 'Los equipos con más partidos ganados.',
+        frase: e => `Ha ganado ${e.valor} de sus ${jugados(e.nombre).length} partidos.`,
+        top: topEquipos(n => ({ valor: tablaDe(n, 'g') }), { minimo: 1 }),
+        valorCard: e => e.valor,
+        subFila: e => `${tablaDe(e.nombre, 'g')}G · ${tablaDe(e.nombre, 'e')}E · ${tablaDe(e.nombre, 'p')}P`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'victoria', 'victorias'),
+        detalle: e => bloque('Partidos ganados', listaPartidos(jugados(e.nombre).filter(p => p.propio > p.ajeno))),
+      });
+
+      anadirEquipos({
+        icono: '🤝', label: 'Rey de las tablas', criterio: 'más empates', tono: 'crema', titulo: 'Rey de las tablas', sub: 'Los equipos que más veces han repartido puntos.',
+        frase: e => `Ha repartido puntos en ${e.valor} de sus ${jugados(e.nombre).length} partidos.`,
+        top: topEquipos(n => ({ valor: tablaDe(n, 'e') }), { minimo: 1 }),
+        valorCard: e => e.valor,
+        subFila: e => `${tablaDe(e.nombre, 'g')}G · ${tablaDe(e.nombre, 'e')}E · ${tablaDe(e.nombre, 'p')}P`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'empate', 'empates'),
+        detalle: e => bloque('Partidos empatados', listaPartidos(jugados(e.nombre).filter(p => p.propio === p.ajeno))),
+      });
+
+      function mejorRacha(n){
+        let actual = [], mejor = [];
+        jugados(n).forEach(p => {
+          if(p.propio > p.ajeno){ actual.push(p); if(actual.length > mejor.length) mejor = [...actual]; }
+          else actual = [];
+        });
+        return mejor;
+      }
+      anadirEquipos({
+        icono: '🔥', label: 'Imparables', criterio: 'victorias seguidas', tono: 'grana', titulo: 'Imparables', sub: 'Las rachas de victorias consecutivas más largas.',
+        frase: e => `${e.valor} ${pl(e.valor, 'victoria', 'victorias')} seguidas sin que nadie lo frenara.`,
+        top: topEquipos(n => { const r = mejorRacha(n); return { valor: r.length, racha: r }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} victorias seguidas`,
+        subFila: e => e.racha.length > 1 ? `De la J${e.racha[0].jornada} a la J${e.racha[e.racha.length - 1].jornada}` : `En la J${e.racha[0].jornada}`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'victoria', 'victorias'),
+        detalle: e => bloque('Los partidos de la racha', listaPartidos(e.racha, 'cur-cadena')),
+      });
+
+      anadirEquipos({
+        icono: '🧤', label: 'Cerrojo', criterio: 'porterías a cero', tono: 'oliva', titulo: 'Cerrojo', sub: 'Partidos en los que el rival se quedó sin marcar.',
+        frase: e => `Su rival se fue en blanco en ${e.valor} ${pl(e.valor, 'partido', 'partidos')}.`,
+        top: topEquipos(n => { const ps = jugados(n).filter(p => p.ajeno === 0); return { valor: ps.length, ceros: ps }; }, { minimo: 1 }),
+        valorCard: e => e.valor,
+        subFila: e => `de ${jugados(e.nombre).length} partidos`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'portería a cero', 'porterías a cero'),
+        detalle: e => bloque('Partidos sin encajar', listaPartidos(e.ceros)),
+      });
+
+      anadirEquipos({
+        icono: '🎯', label: 'Aplanadora', criterio: 'mejor diferencia de goles', tono: 'oro', titulo: 'Aplanadora', sub: 'Goles a favor menos goles en contra.',
+        frase: e => `Marca ${tablaDe(e.nombre, 'gf')} y encaja ${tablaDe(e.nombre, 'gc')}: saldo de ${signo(e.valor)}.`,
+        top: topEquipos(n => ({ valor: tablaDe(n, 'gf') - tablaDe(n, 'gc') })),
+        valorCard: e => signo(e.valor),
+        subFila: e => `${tablaDe(e.nombre, 'gf')} − ${tablaDe(e.nombre, 'gc')}`,
+        valorFila: e => signo(e.valor), unidad: () => 'diferencia',
+        detalle: e => {
+          let acumulado = 0;
+          const items = jugados(e.nombre).map(p => {
+            const d = p.propio - p.ajeno;
+            acumulado += d;
+            return { j: p.jornada, v: d, cls: d > 0 ? 'victoria' : d < 0 ? 'derrota' : 'empate',
+              tip: `J${p.jornada} · vs ${p.rival} · ${p.propio} - ${p.ajeno} · ${signo(d)} (acumulado ${signo(acumulado)})` };
+          });
+          return `<div class="cur-formula">
+              <span><b>${tablaDe(e.nombre, 'gf')}</b>a favor</span><em>−</em>
+              <span><b>${tablaDe(e.nombre, 'gc')}</b>en contra</span><em>=</em>
+              <span class="res"><b>${signo(e.valor)}</b>diferencia</span>
+            </div>` + bloque('Diferencia en cada partido', barras(items, { min: -7, max: 7 })) + leyendaRes;
+        },
+      });
+
+      /* ---------- rankings de partidos ---------- */
+      const todos = [];
+      history.forEach(j => {
+        if(j.type === 'caos') return;
+        j.matches.forEach(m => todos.push({ jornada: j.number, ...m }));
+      });
+      const mejorPuestoDe = m => Math.min(puesto(m.home), puesto(m.away));
+      const puestoGanador = m => m.gHome === m.gAway ? mejorPuestoDe(m) : puesto(m.gHome > m.gAway ? m.home : m.away);
+
+      function topPartidos(valorDe, puestoDe){
+        return todos
+          .map(m => ({ ...m, valor: valorDe(m) }))
+          .filter(m => m.valor > 0)
+          .sort((a, b) => b.valor - a.valor || puestoDe(a) - puestoDe(b) || a.jornada - b.jornada)
+          .slice(0, 3);
+      }
+
+      function detallePartido(m){
+        const total = m.gHome + m.gAway;
+        const parteLocal = total ? (m.gHome / total * 100) : 50;
+        return `
+          <div class="cur-split-nombres"><span>${esc(m.home)}</span><span>${esc(m.away)}</span></div>
+          <div class="cur-split">
+            <div class="cur-split-lado local" style="width:${parteLocal.toFixed(1)}%">${m.gHome}</div>
+            <div class="cur-split-lado visitante" style="width:${(100 - parteLocal).toFixed(1)}%">${m.gAway}</div>
+          </div>
+          <div class="ficha-stats">
+            <div class="stat-mini"><b>${m.jornada}</b><span>JORNADA</span></div>
+            <div class="stat-mini"><b>${total}</b><span>GOLES</span></div>
+            <div class="stat-mini"><b>${Math.abs(m.gHome - m.gAway)}</b><span>DIFERENCIA</span></div>
+            <div class="stat-mini"><b>${m.pHome} · ${m.pAway}</b><span>PTS FANTASY</span></div>
+          </div>`;
+      }
+
+      function anadirPartidos(c){
+        if(!c.top.length) return;
+        const m0 = c.top[0];
+        tarjetas.push({
+          icono: c.icono, label: c.label, criterio: c.criterio, tono: c.tono, titulo: c.titulo, sub: c.sub, nota: c.nota,
+          card: {
+            valor: c.valorCard ? c.valorCard(m0) : `${m0.gHome} - ${m0.gAway}`,
+            home: m0.home, away: m0.away,
+            detalle: c.detalleCard ? c.detalleCard(m0) : `Jornada ${m0.jornada}`,
+          },
+          filas: c.top.map((m, i) => filaTop(i, cabeceraPartido(m, `Jornada ${m.jornada} · ${c.subFila(m)}`), c.valorFila ? c.valorFila(m) : `${m.gHome} - ${m.gAway}`, c.unidad(m), (c.frase ? `<div class="cur-frase">${c.frase(m)}</div>` : '') + detallePartido(m))),
+        });
+      }
+
+      anadirPartidos({
+        icono: '💥', label: 'Paliza del año', criterio: 'mayor diferencia en un partido', tono: 'grana', titulo: 'Paliza del año',
+        frase: m => `${m.gHome > m.gAway ? m.home : m.away} arrasó por ${Math.abs(m.gHome - m.gAway)} goles de diferencia.`,
+        sub: 'Los partidos con mayor diferencia de goles.',
+        nota: 'A igual diferencia, va primero el partido ganado por el equipo mejor clasificado.',
+        top: topPartidos(m => Math.abs(m.gHome - m.gAway), puestoGanador),
+        subFila: m => `${m.pHome} · ${m.pAway} pts`,
+        unidad: m => `dif. ${Math.abs(m.gHome - m.gAway)}`,
+      });
+
+      anadirPartidos({
+        icono: '🎆', label: 'Festival de goles', criterio: 'más goles en un partido', tono: 'oro', titulo: 'Festival de goles',
+        frase: m => `${m.gHome + m.gAway} goles en un solo partido: no hubo quien lo parara.`,
+        sub: 'Los partidos con más goles entre los dos equipos.',
+        nota: 'A igual número de goles, va primero el partido del equipo mejor clasificado.',
+        top: topPartidos(m => m.gHome + m.gAway, mejorPuestoDe),
+        subFila: m => `${m.pHome} · ${m.pAway} pts`,
+        unidad: m => `${m.gHome + m.gAway} goles`,
+      });
+
+      const evo = evolucionPosiciones(history, teams);
+      function jornadasLider(n){
+        const pos = evo.posiciones[n] || [];
+        const rangos = [];
+        let ini = null, prev = null;
+        pos.forEach((p, i) => {
+          if(p === 1){ if(ini === null) ini = i; prev = i; }
+          else if(ini !== null){ rangos.push([ini, prev]); ini = null; }
+        });
+        if(ini !== null) rangos.push([ini, prev]);
+        return { pos, rangos, total: pos.filter(p => p === 1).length };
+      }
+      const textoRangos = rangos => rangos.map(([a, b]) => a === b ? `J${evo.jornadas[a]}` : `J${evo.jornadas[a]}–J${evo.jornadas[b]}`).join(', ');
+
+      anadirEquipos({
+        icono: '👑', label: 'Rey de la cima', criterio: 'más jornadas como líder', tono: 'oro', titulo: 'Rey de la cima', sub: 'Jornadas en las que el equipo ha acabado primero.',
+        frase: e => `Ha dormido en lo más alto ${e.valor} ${pl(e.valor, 'jornada', 'jornadas')}.`,
+        top: topEquipos(n => { const l = jornadasLider(n); return { valor: l.total, lider: l }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'jornada', 'jornadas')}`,
+        subFila: e => `de ${evo.jornadas.length} jornadas`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'jornada', 'jornadas'),
+        detalle: e => {
+          const { pos, rangos } = e.lider;
+          const celdas = evo.jornadas.map((j, i) =>
+            `<button type="button" class="cima-celda ${pos[i] === 1 ? 'lider' : ''}" data-tip="${esc(pos[i] === 1 ? `J${j} · líder` : `J${j} · ${pos[i]}.º`)}">${j}</button>`).join('');
+          const seguidas = rangos.reduce((m, [a, b]) => Math.max(m, b - a + 1), 0);
+          return bloque('Posición al cierre de cada jornada', `<div class="mb"><div class="cima-strip">${celdas}</div>
+            <div class="mb-cap" aria-live="polite">Líder en ${textoRangos(rangos)}${seguidas > 1 ? ` · mejor racha: ${seguidas} seguidas` : ''}</div></div>`);
+        },
+      });
+
+      const mejorSerie = (n, cond) => {
+        let actual = [], mejor = [];
+        jugados(n).forEach(p => {
+          if(cond(p)){ actual.push(p); if(actual.length > mejor.length) mejor = [...actual]; }
+          else actual = [];
+        });
+        return mejor;
+      };
+      const rangoSerie = r => r.length > 1 ? `De la J${r[0].jornada} a la J${r[r.length - 1].jornada}` : `En la J${r[0].jornada}`;
+
+      anadirEquipos({
+        icono: '🥅', label: 'Puntería constante', criterio: 'jornadas marcando al menos un gol', tono: 'oro', titulo: 'Puntería constante',
+        sub: 'Partidos en los que el equipo ha marcado al menos un gol.',
+        frase: e => e.sin === 0 ? 'No se ha ido en blanco ni una sola vez.' : `Solo se quedó sin marcar en ${e.sin} ${pl(e.sin, 'partido', 'partidos')}.`,
+        top: topEquipos(n => { const ps = jugados(n); const con = ps.filter(p => p.propio > 0).length; return { valor: con, sin: ps.length - con }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'jornada', 'jornadas')}`,
+        subFila: e => `de ${jugados(e.nombre).length} partidos`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'jornada', 'jornadas'),
+        detalle: e => bloque('Goles marcados por jornada', barras(jugados(e.nombre).map(p => ({
+          j: p.jornada, v: p.propio, cls: p.propio > 0 ? 'victoria' : 'derrota',
+          tip: `J${p.jornada} · vs ${p.rival} · ${p.propio} ${pl(p.propio, 'gol', 'goles')}`,
+        })))) + '<div class="mb-leyenda"><span><i class="v"></i>Marcó</span><span><i class="d"></i>En blanco</span></div>',
+      });
+
+      anadirEquipos({
+        icono: '🧱', label: 'Intocables', criterio: 'partidos seguidos sin perder', tono: 'oliva', titulo: 'Intocables',
+        sub: 'Las rachas más largas sin conocer la derrota.',
+        frase: e => { const g = e.racha.filter(p => p.propio > p.ajeno).length, em = e.racha.length - g; return `${g} ${pl(g, 'victoria', 'victorias')} y ${em} ${pl(em, 'empate', 'empates')} sin caer.`; },
+        top: topEquipos(n => { const r = mejorSerie(n, p => p.propio >= p.ajeno); return { valor: r.length, racha: r }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'partido', 'partidos')}`,
+        subFila: e => rangoSerie(e.racha),
+        valorFila: e => e.valor, unidad: () => 'sin perder',
+        detalle: e => bloque('Los partidos de la racha', listaPartidos(e.racha, 'cur-cadena')),
+      });
+
+      anadirEquipos({
+        icono: '🌧️', label: 'Maldición', criterio: 'derrotas seguidas', tono: 'grana', titulo: 'Maldición',
+        sub: 'Las peores rachas de derrotas consecutivas.',
+        frase: e => `Perdió ${e.valor} ${pl(e.valor, 'partido', 'partidos')} del tirón, sin respiro.`,
+        top: topEquipos(n => { const r = mejorSerie(n, p => p.propio < p.ajeno); return { valor: r.length, racha: r }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'derrota', 'derrotas')}`,
+        subFila: e => rangoSerie(e.racha),
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'derrota', 'derrotas'),
+        detalle: e => bloque('Los partidos de la mala racha', listaPartidos(e.racha, 'cur-cadena')),
+      });
+
+      const ptsDe = p => p.caos ? p.points : p.ptsPropio;
+      const mejorDe = n => {
+        let mejor = null;
+        partidosDeEquipo(history, n).forEach(p => { if(!mejor || ptsDe(p) > ptsDe(mejor)) mejor = p; });
+        return mejor;
+      };
+      anadirEquipos({
+        icono: '🌟', label: 'Jornada de leyenda', criterio: 'más puntos fantasy en una jornada', tono: 'oro', titulo: 'Jornada de leyenda',
+        sub: 'La mejor puntuación fantasy de cada equipo en una sola jornada.',
+        frase: e => `${e.valor} puntos en la jornada ${e.mejor.jornada}${e.mejor.caos ? ' (caos)' : e.mejor.propio > e.mejor.ajeno ? ` y ganó a ${e.mejor.rival}` : e.mejor.propio < e.mejor.ajeno ? ` y aun así perdió con ${e.mejor.rival}` : ` y empató con ${e.mejor.rival}`}.`,
+        top: topEquipos(n => { const m = mejorDe(n); return { valor: m ? ptsDe(m) : 0, mejor: m }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} pts`,
+        subFila: e => e.mejor.caos ? `Jornada ${e.mejor.jornada} · caos` : `Jornada ${e.mejor.jornada} · vs ${e.mejor.rival}`,
+        valorFila: e => e.valor, unidad: () => 'puntos fantasy',
+        detalle: e => {
+          const ps = partidosDeEquipo(history, e.nombre);
+          const tope = Math.max(100, e.valor);
+          return bloque('Puntos fantasy por jornada', barras(ps.map(p => ({
+            j: p.jornada, v: ptsDe(p), cls: p === e.mejor ? 'victoria' : 'empate',
+            tip: p.caos ? `J${p.jornada} · caos · ${p.points} pts` : `J${p.jornada} · vs ${p.rival} · ${p.ptsPropio} pts (${p.propio} - ${p.ajeno})`,
+          })), { max: tope })) + '<div class="mb-leyenda"><span><i class="v"></i>Su mejor jornada</span><span><i class="e"></i>Resto</span></div>';
+        },
+      });
+
+      const perdidas = todos.filter(m => m.gHome !== m.gAway).map(m => {
+        const localPierde = m.gHome < m.gAway;
+        return {
+          ...m,
+          perdedor: localPierde ? m.home : m.away, ganador: localPierde ? m.away : m.home,
+          ptsPerd: localPierde ? m.pHome : m.pAway, ptsGan: localPierde ? m.pAway : m.pHome,
+          gPerd: localPierde ? m.gHome : m.gAway, gGan: localPierde ? m.gAway : m.gHome,
+        };
+      });
+      anadirPartidos({
+        icono: '🚨', label: 'Robo del siglo', criterio: 'derrota con más puntos fantasy', tono: 'grana', titulo: 'Robo del siglo',
+        sub: 'Los partidos perdidos haciendo más puntos fantasy.',
+        nota: 'A igual puntuación del perdedor, va primero el partido del equipo mejor clasificado.',
+        top: perdidas.sort((a, b) => b.ptsPerd - a.ptsPerd || puesto(a.perdedor) - puesto(b.perdedor) || a.jornada - b.jornada).slice(0, 3),
+        valorCard: m => `${m.ptsPerd} pts`,
+        detalleCard: m => `Perdió ${m.perdedor === m.home ? m.gHome : m.gAway}-${m.perdedor === m.home ? m.gAway : m.gHome} · J${m.jornada}`,
+        subFila: m => `perdió ${m.perdedor}`,
+        valorFila: m => `${m.ptsPerd} pts`, unidad: m => `y perdió ${m.gPerd}-${m.gGan}`,
+        frase: m => `${m.perdedor} hizo ${m.ptsPerd} puntos y perdió ${m.gPerd}-${m.gGan} ante ${m.ganador} (${m.ptsGan} pts).`,
+      });
+
+      const posAntes = (n, jornada) => {
+        const i = evo.jornadas.indexOf(jornada);
+        return i > 0 && evo.posiciones[n] ? evo.posiciones[n][i - 1] : null;
+      };
+      anadirEquipos({
+        icono: '🗡️', label: 'Matagigantes', criterio: 'victorias a rivales del top 4 mejor situados', tono: 'oliva', titulo: 'Matagigantes',
+        sub: 'Victorias contra equipos del top 4 que, antes del partido, iban por encima.',
+        frase: e => `Ha derribado ${e.valor} ${pl(e.valor, 'vez', 'veces')} a un equipo del top 4 que iba por delante.`,
+        top: topEquipos(n => {
+          const ps = [];
+          jugados(n).forEach(p => {
+            if(p.propio <= p.ajeno) return;
+            const rival = posAntes(p.rival, p.jornada), propia = posAntes(n, p.jornada);
+            if(rival && propia && rival <= 4 && rival < propia) ps.push({ ...p, posRival: rival, posPropia: propia });
+          });
+          return { valor: ps.length, gigantes: ps };
+        }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'gigante', 'gigantes')}`,
+        subFila: e => `de ${jugados(e.nombre).filter(p => p.propio > p.ajeno).length} victorias`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'gigante caído', 'gigantes caídos'),
+        detalle: e => bloque('Gigantes que cayeron', `<div class="cur-partidos">${e.gigantes.map(p => `
+          <div class="cur-partido">
+            <span class="cp-j">J${p.jornada}</span>
+            <span class="cp-rival">vs ${enlaceEquipo(p.rival)} <small class="cp-pos">${p.posRival}º antes · él ${p.posPropia}º</small></span>
+            <span class="cp-res victoria">${p.propio} - ${p.ajeno}</span>
+          </div>`).join('')}</div>`),
+      });
+
+      const ultimoPuesto = Object.keys(teams).length;
+      const jornadasSotano = n => {
+        const pos = evo.posiciones[n] || [];
+        const rangos = [];
+        let ini = null, prev = null;
+        pos.forEach((p, i) => {
+          if(p === ultimoPuesto){ if(ini === null) ini = i; prev = i; }
+          else if(ini !== null){ rangos.push([ini, prev]); ini = null; }
+        });
+        if(ini !== null) rangos.push([ini, prev]);
+        return { pos, rangos, total: pos.filter(p => p === ultimoPuesto).length };
+      };
+      anadirEquipos({
+        icono: '🏮', label: 'Farolillo rojo', criterio: 'jornadas en la última posición', tono: 'grana', titulo: 'Farolillo rojo',
+        sub: 'Jornadas en las que el equipo ha ido en la última posición.',
+        frase: e => `Ha cerrado ${e.valor} ${pl(e.valor, 'jornada', 'jornadas')} en el farolillo rojo.`,
+        top: topEquipos(n => { const l = jornadasSotano(n); return { valor: l.total, sotano: l }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'jornada', 'jornadas')}`,
+        subFila: e => `de ${evo.jornadas.length} jornadas`,
+        valorFila: e => e.valor, unidad: e => pl(e.valor, 'jornada', 'jornadas'),
+        detalle: e => {
+          const { pos, rangos } = e.sotano;
+          const celdas = evo.jornadas.map((j, i) =>
+            `<button type="button" class="cima-celda ${pos[i] === ultimoPuesto ? 'farol' : ''}" data-tip="${esc(pos[i] === ultimoPuesto ? `J${j} · último` : `J${j} · ${pos[i]}.º`)}">${j}</button>`).join('');
+          return bloque('Posición al cierre de cada jornada', `<div class="mb"><div class="cima-strip">${celdas}</div>
+            <div class="mb-cap" aria-live="polite">Último en ${textoRangos(rangos)}</div></div>`);
+        },
+      });
+
+      anadirEquipos({
+        icono: '🤏', label: 'Ganar sufriendo', criterio: 'victorias por un solo gol', tono: 'crema', titulo: 'Ganar sufriendo',
+        sub: 'Victorias por la mínima: un gol de diferencia.',
+        frase: e => `${e.valor} de sus ${jugados(e.nombre).filter(p => p.propio > p.ajeno).length} victorias llegaron por un solo gol.`,
+        top: topEquipos(n => { const ps = jugados(n).filter(p => p.propio - p.ajeno === 1); return { valor: ps.length, justas: ps }; }, { minimo: 1 }),
+        valorCard: e => `${e.valor} ${pl(e.valor, 'victoria', 'victorias')}`,
+        subFila: e => `de ${jugados(e.nombre).filter(p => p.propio > p.ajeno).length} ganadas`,
+        valorFila: e => e.valor, unidad: () => 'por la mínima',
+        detalle: e => bloque('Victorias por un gol', listaPartidos(e.justas)),
+      });
+
+      const ordenReal = sortedStandings(tablaCompleta(teams, season.standings)).map(f => f.name);
+      const fantasy = {};
+      nombres.forEach(n => { fantasy[n] = 0; });
+      history.forEach(j => {
+        if(j.type === 'caos'){
+          j.matches.forEach(m => { if(m.team in fantasy) fantasy[m.team] += m.points; });
+        } else {
+          j.matches.forEach(m => {
+            if(m.home in fantasy) fantasy[m.home] += m.pHome;
+            if(m.away in fantasy) fantasy[m.away] += m.pAway;
+          });
+        }
+      });
+      const rankingFantasy = nombres.map(n => ({ nombre: n, valor: fantasy[n] }))
+        .sort((a, b) => b.valor - a.valor || ordenReal.indexOf(a.nombre) - ordenReal.indexOf(b.nombre));
+      if(rankingFantasy.some(r => r.valor > 0)){
+        const maxF = rankingFantasy[0].valor || 1;
+        const medalla = i => `<div class="cur-medalla m${i < 3 ? i + 1 : 0}">${romano(i + 1)}</div>`;
+        const escudoF = n => `<img src="${teamImg(n)}" alt="" onerror="this.style.visibility='hidden'">`;
+        tarjetas.push({
+          ancha: true,
+          icono: '🏅', label: 'Tabla puntos fantasy', titulo: 'Tabla puntos fantasy',
+          sub: 'Todos los puntos fantasy que ha sumado cada equipo en la liga.',
+          nota: 'No depende del simulador ni de la clasificación. En caso de empate, va primero el equipo mejor clasificado.',
+          cardHTML: `
+            <div class="pf-cab"><div class="icono-curiosidad">🏅</div><div class="label-curiosidad">Tabla puntos fantasy</div></div>
+            ${rankingFantasy.slice(0, 3).map((r, i) => `
+              <div class="pf-top">
+                <div class="pf-linea">${medalla(i)}<span class="pf-nombre equipo-clicable" data-team="${esc(r.nombre)}" tabindex="0" role="button">${esc(r.nombre)}</span><span class="pf-pts">${r.valor}<small>pts</small></span></div>
+                <div class="pf-escudo">${escudoF(r.nombre)}</div>
+              </div>`).join('')}
+            <div class="cur-ver">VER LOS ${rankingFantasy.length} ›</div>`,
+          filas: rankingFantasy.map((r, i) => `
+            <div class="pf-fila">${medalla(i)}${escudoF(r.nombre)}
+              <div class="pf-centro"><span class="pf-nombre equipo-clicable" data-team="${esc(r.nombre)}" tabindex="0" role="button">${esc(r.nombre)}</span><div class="pf-barra"><i style="width:${(r.valor / maxF * 100).toFixed(1)}%"></i></div></div>
+              <div class="pf-pts">${r.valor}</div>
+            </div>`),
+        });
+      }
+
+      curActuales = tarjetas;
+      if(!tarjetas.length){
+        cont.innerHTML = '<div class="ficha-vacio">Todavía no hay suficientes partidos jugados para sacar curiosidades.</div>';
+        return;
+      }
+
+      cont.innerHTML = tarjetas.map((t, i) => t.ancha ? `
+        <div class="curiosidad-card ancha" data-tono="oro" data-cur="${i}" tabindex="0" role="button" aria-haspopup="dialog">${t.cardHTML}</div>` : `
+        <div class="curiosidad-card" data-tono="${t.tono || 'oro'}" data-cur="${i}" tabindex="0" role="button" aria-haspopup="dialog">
+          <div class="icono-curiosidad">${t.icono}</div>
+          <div class="valor-curiosidad">${t.card.valor}</div>
+          <div class="label-curiosidad">${t.label}</div>
+          <div class="cur-criterio">${t.criterio || ''}</div>
+          ${t.card.home
+            ? `<div class="equipo-curiosidad">${enlaceEquipo(t.card.home)} vs ${enlaceEquipo(t.card.away)}</div>`
+            : `<div class="equipo-curiosidad equipo-clicable" data-team="${esc(t.card.equipo)}" tabindex="0" role="button">${esc(t.card.equipo)}</div>`}
+          ${t.card.detalle ? `<div class="detalle-curiosidad">${t.card.detalle}</div>` : ''}
+          <div class="cur-ver">VER TOP 3 ›</div>
+        </div>`).join('');
+      prepararPaginas(cont, tarjetas.length);
+    }
+
     function renderEvolucion(){
       const seccion = document.getElementById('evolucion');
       const { jornadas, posiciones } = evolucionPosiciones(season.history, teams);
@@ -1493,7 +2524,7 @@ LIGA_READY.then(() => {
       }
       let ejeX = '';
       jornadas.forEach((j,i)=>{
-        if(jornadas.length > 20 && i % 2 !== 0) return; // no saturar el eje si hay muchas jornadas
+        if(jornadas.length > 20 && i % 2 !== 0) return;
         ejeX += `<text x="${x(i)}" y="${h-7}" font-size="9.5" fill="#f3efe2" opacity=".55" text-anchor="middle">${j}</text>`;
       });
 
@@ -1572,26 +2603,44 @@ LIGA_READY.then(() => {
     const standingsBase = tablaCompleta(teams, season.standings);
     renderTabla(standingsBase);
 
-    // Abrir la ficha de un equipo al pulsar su fila en la tabla o su puesto
-    // en el podio ya lo gestiona el listener global (manejarClickEquipo),
-    // porque ambos elementos ya llevan data-team.
 
-    // Celebración de nuevo líder: solo en la temporada en curso y solo con
-    // los datos reales (standingsBase), nunca con lo que se simule después.
     if(key === LIGA_DATA.currentSeason){
       const lider0 = sortedStandings(standingsBase)[0];
       comprobarNuevoLider(key, standingsBase, lider0 ? teamImg(lider0.name) : '');
     }
 
-    // -- Simulador --
+    const history = season.history || [];
     const cj = season.currentJornada;
+    const esActual = key === LIGA_DATA.currentSeason;
+    const hayJornada = !!(cj && cj.number && cj.matches && cj.matches.length);
+    const terminada = history.some(h => h.number >= TOTAL_JORNADAS) || !!(cj && cj.number > TOTAL_JORNADAS);
     const simSection = document.getElementById('simulador');
     const menuSim = document.getElementById('menuSimulador');
     const tabJornada = document.getElementById('tabJornada');
     const cont = document.getElementById('contenedorSimulador');
-    cont.oninput = null; // evita listeners duplicados si se cambia de temporada varias veces
+    const contPred = document.getElementById('contenedorPrediccion');
+    cont.oninput = null;
+    cont.innerHTML = '';
+    contPred.innerHTML = '';
 
-    if(!cj || !cj.number || !cj.matches || !cj.matches.length){
+    if(terminada){
+      simSection.style.display = '';
+      menuSim.style.display = '';
+      tabJornada.hidden = false;
+      document.getElementById('eyebrowSim').textContent = 'TEMPORADA FINALIZADA';
+      document.getElementById('tituloSim').textContent = 'Liga cerrada';
+      document.getElementById('descSim').textContent = `Las ${TOTAL_JORNADAS} jornadas ya se han jugado.`;
+      const campeon = sortedStandings(standingsBase)[0];
+      cont.className = '';
+      cont.innerHTML = `
+        <div class="fin-temporada">
+          <div class="fin-icono">🏁</div>
+          <h3>Ya no queda nada por jugar</h3>
+          <p>No se puede simular nada más hasta que empiece la próxima temporada.</p>
+          ${campeon ? `<div class="fin-campeon">🏆 Campeón: <span class="equipo-clicable" data-team="${campeon.name}" tabindex="0" role="button">${campeon.name}</span></div>` : ''}
+        </div>`;
+      contPred.innerHTML = '<div class="pred-bloque"><div class="pred-nota" style="margin:0;">La clasificación ya es definitiva, así que no queda nada que predecir.</div></div>';
+    } else if(!esActual && !hayJornada){
       simSection.style.display = 'none';
       menuSim.style.display = 'none';
       tabJornada.hidden = true;
@@ -1599,95 +2648,386 @@ LIGA_READY.then(() => {
       simSection.style.display = '';
       menuSim.style.display = '';
       tabJornada.hidden = false;
-      document.getElementById('tituloSim').textContent = `Jornada ${cj.number}` + (cj.type==='caos' ? ' — Modo Caos' : '');
-      document.getElementById('eyebrowSim').textContent = cj.type==='caos' ? 'JORNADAS ESPECIALES' : 'JORNADA EN JUEGO';
-      document.getElementById('descSim').textContent = cj.type==='caos'
-        ? 'Cada equipo compite por su cuenta: sus puntos fantasy entre 10 (sin decimales) se suman directamente a la clasificación.'
-        : 'Introduce los puntos fantasy que crees que hará cada equipo y mira cómo se mueve la tabla en directo.';
 
-      cont.className = 'partidos';
-      if(cj.type === 'normal'){
-        cont.innerHTML = cj.matches.map((m,i)=>`
-          <div class="carta-partido" data-idx="${i}">
-            <div class="equipo-sim">
-              <span class="equipo-clicable bloque" data-team="${m.home}" tabindex="0" role="button">
-                <img class="escudo-sim" src="${teamImg(m.home)}" alt="" onerror="this.style.visibility='hidden'">
-                <div class="nombre-sim">${m.home}</div>
-              </span>
-              <input type="number" placeholder="Pts" data-lado="home" data-idx="${i}" aria-label="Puntos fantasy de ${m.home}">
-            </div>
-            <div class="vs">VS</div>
-            <div class="equipo-sim">
-              <span class="equipo-clicable bloque" data-team="${m.away}" tabindex="0" role="button">
-                <img class="escudo-sim" src="${teamImg(m.away)}" alt="" onerror="this.style.visibility='hidden'">
-                <div class="nombre-sim">${m.away}</div>
-              </span>
-              <input type="number" placeholder="Pts" data-lado="away" data-idx="${i}" aria-label="Puntos fantasy de ${m.away}">
-            </div>
-            <div class="resultado-live" id="live-${i}">— · —<small>resultado en directo</small></div>
-          </div>
-        `).join('');
-      } else {
-        cont.innerHTML = cj.matches.map((m,i)=>`
-          <div class="carta-caos" data-idx="${i}">
-            <span class="equipo-clicable bloque" data-team="${m.team}" tabindex="0" role="button">
-              <img class="escudo-sim" src="${teamImg(m.team)}" alt="" onerror="this.style.visibility='hidden'">
-              <div class="nombre-sim">${m.team}</div>
-            </span>
-            <div class="caos-info">
-              <input type="number" placeholder="Puntos fantasy" data-idx="${i}" aria-label="Puntos fantasy de ${m.team}">
-              <div class="caos-add" id="caosadd-${i}"></div>
-            </div>
-          </div>
-        `).join('');
-      }
+      let renderPrediccion = () => {};
+      if(esActual){
+      const equiposNombres = Object.keys(teams);
+      let modelo = modeloFantasy(history, equiposNombres);
+      const calendario = calendarioDeducido(season);
+      const ultimoHist = history.reduce((m, h) => Math.max(m, h.number), 0);
+      const numActual = hayJornada ? cj.number : ultimoHist + 1;
+      const existe = m => teams[m.home] && teams[m.away];
 
-      // Actualiza el marcador en directo con un pequeño pulso, pero solo
-      // cuando el resultado cambia de verdad (evita reanimar en cada tecla
-      // si el valor calculado es el mismo).
-      function actualizarConPulso(el, nuevoHTML){
-        if(el.dataset.valor === nuevoHTML) return;
-        el.dataset.valor = nuevoHTML;
-        el.innerHTML = nuevoHTML;
-        el.classList.remove('cambio');
-        void el.offsetWidth;
-        el.classList.add('cambio');
-      }
-
-      function recalcular(){
-        const simulada = cloneTable(standingsBase);
-        if(cj.type === 'normal'){
-          cj.matches.forEach((m,i)=>{
-            const pHome = parseInt(document.querySelector(`input[data-lado="home"][data-idx="${i}"]`).value);
-            const pAway = parseInt(document.querySelector(`input[data-lado="away"][data-idx="${i}"]`).value);
-            const live = document.getElementById(`live-${i}`);
-            if(!isNaN(pHome) && !isNaN(pAway) && simulada[m.home] && simulada[m.away]){
-              const r = applyNormalMatch(simulada, m.home, m.away, pHome, pAway);
-              actualizarConPulso(live, `${r.gHome} — ${r.gAway}<small>resultado en directo</small>`);
-            } else {
-              actualizarConPulso(live, `— · —<small>resultado en directo</small>`);
-            }
-          });
-        } else {
-          cj.matches.forEach((m,i)=>{
-            const input = document.querySelector(`.carta-caos input[data-idx="${i}"]`);
-            const pts = parseInt(input.value);
-            const addEl = document.getElementById(`caosadd-${i}`);
-            if(!isNaN(pts) && simulada[m.team]){
-              const added = applyCaosResult(simulada, m.team, pts);
-              addEl.textContent = `+${added} pts reales`;
-            } else {
-              addEl.textContent = '';
-            }
-          });
+      function construirPendientes(rellenos){
+        const pend = [];
+        for(let n = numActual; n <= TOTAL_JORNADAS; n++){
+          const esCaos = n > TOTAL_NORMALES;
+          const j = { n, tipo: esCaos ? 'caos' : 'normal' };
+          const esLaActual = hayJornada && n === cj.number;
+          if(esCaos){
+            if(esLaActual && cj.type === 'caos') j.equipos = cj.matches.map(m => m.team).filter(t => teams[t] && !rellenos.has(t));
+          } else if(esLaActual && cj.type === 'normal'){
+            j.partidos = cj.matches.filter((m, i) => !rellenos.has(i) && existe(m));
+          } else if(calendario[n]){
+            j.partidos = calendario[n].matches.filter(existe);
+          }
+          pend.push(j);
         }
-        renderTabla(simulada);
+        return pend;
       }
-      cont.oninput = recalcular;
+
+      const colorDe = {};
+      equiposNombres.forEach((n, i) => { colorDe[n] = PALETA_EVOLUCION[i % PALETA_EVOLUCION.length]; });
+      const posicionesDe = tabla => {
+        const o = {};
+        sortedStandings(tabla).forEach((f, i) => { o[f.name] = i + 1; });
+        return o;
+      };
+      const pl = (n, uno, varios) => n === 1 ? uno : varios;
+
+      contPred.innerHTML = `
+        <div class="pred-titulo">
+          <div class="eyebrow">ASÍ PUEDE ACABAR</div>
+          <h3>Proyección de la liga</h3>
+          <p>Sale del ritmo de puntos fantasy de cada equipo. Los resultados que pongas en la jornada de arriba también cuentan.</p>
+        </div>
+        <div class="pred-bloque">
+          <div class="pred-bloque-titulo">Trayectoria hasta el final</div>
+          <div class="pred-scroll" id="predScroll"></div>
+          <div class="pred-leyenda" id="predLeyenda"></div>
+          <div class="pred-nota">Línea continua: lo ya jugado · discontinua: lo previsto. Toca un equipo para seguirlo.</div>
+        </div>
+        <div class="pred-bloque">
+          <div class="pred-bloque-titulo">Clasificación prevista</div>
+          <div id="predTabla"></div>
+        </div>
+        <div class="pred-bloque">
+          <div class="obj-cab">
+            <span class="obj-icono">🎯</span>
+            <div><b>¿Qué necesita un equipo?</b><small>Elige un equipo y la posición a la que quiere llegar.</small></div>
+          </div>
+          <div class="obj-controles">
+            <div><label for="objEquipo">EQUIPO</label><select id="objEquipo"></select></div>
+            <div><label for="objPos">POSICIÓN</label><select id="objPos"></select></div>
+          </div>
+          <div class="obj-resultado" id="objResultado"></div>
+        </div>`;
+
+      const objEquipo = document.getElementById('objEquipo');
+      const objPos = document.getElementById('objPos');
+      const ordenInicial = sortedStandings(standingsBase).map(f => f.name);
+      objEquipo.innerHTML = ordenInicial.map(n => `<option value="${n}">${n}</option>`).join('');
+      objPos.innerHTML = ordenInicial.map((_, i) => `<option value="${i + 1}">${i + 1}º${i === 0 ? ' · campeón' : i === 2 ? ' · podio' : ''}</option>`).join('');
+      objEquipo.value = ordenInicial[Math.min(3, ordenInicial.length - 1)];
+      objPos.value = String(Math.min(3, ordenInicial.length));
+
+      let ultimaBase = standingsBase, ultimosPasos = [], ultimosPend = [];
+      let resaltado = null;
+      let primerGrafico = true;
+
+      function pintarGrafico(){
+        const pasos = ultimosPasos;
+        const evo = evolucionPosiciones(history, teams);
+        const total = evo.jornadas.length;
+        const reales = evo.jornadas.slice(-5).map((n, i, arr) => {
+          const idx = total - arr.length + i;
+          const pos = {};
+          equiposNombres.forEach(t => { pos[t] = evo.posiciones[t][idx]; });
+          return { n, pos, kind: 'real' };
+        });
+        const normales = pasos.filter(p => p.tipo === 'normal').map(p => ({ n: p.n, pos: posicionesDe(p.tabla), kind: 'prev' }));
+        const caos = pasos.filter(p => p.tipo === 'caos').map(p => ({ n: p.n, pos: posicionesDe(p.tabla), kind: 'caos' }));
+        const cols = [...reales, ...normales, ...caos];
+
+        const colW = 30, padL = 34, padR = 122, padT = 34, rowH = 24;
+        const hueco = caos.length && (reales.length + normales.length) ? 30 : 0;
+        let x = padL;
+        cols.forEach((c, i) => {
+          if(i > 0){
+            x += colW;
+            if(c.kind === 'caos' && cols[i - 1].kind !== 'caos') x += hueco;
+          }
+          c.x = x;
+        });
+        const W = x + padR;
+        const H = padT + (equiposNombres.length - 1) * rowH + 30;
+        const y = p => padT + (p - 1) * rowH;
+
+        let svg = '';
+        for(let p = 1; p <= equiposNombres.length; p++){
+          svg += `<line x1="${padL - 6}" x2="${W - padR + 10}" y1="${y(p)}" y2="${y(p)}" stroke="rgba(227,200,118,.1)"/>`;
+          svg += `<text x="${padL - 12}" y="${y(p) + 3.5}" text-anchor="end" font-size="10" fill="rgba(243,239,226,.55)">${p}º</text>`;
+        }
+
+        const ultimaReal = reales[reales.length - 1];
+        const primeraFutura = [...normales, ...caos][0];
+        let xAhora = null;
+        if(ultimaReal && primeraFutura){
+          xAhora = (ultimaReal.x + primeraFutura.x) / 2;
+          svg += `<line x1="${xAhora}" x2="${xAhora}" y1="${padT - 10}" y2="${H - 18}" stroke="rgba(227,200,118,.55)" stroke-dasharray="3 3"/>`;
+          svg += `<text x="${xAhora}" y="${padT - 20}" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="#e3c876">AHORA</text>`;
+        }
+        if(caos.length){
+          const x0 = caos[0].x - (hueco ? hueco / 2 + 4 : colW / 2);
+          const x1 = caos[caos.length - 1].x + 14;
+          svg += `<rect x="${x0}" y="${padT - 12}" width="${x1 - x0}" height="${(equiposNombres.length - 1) * rowH + 24}" rx="8" fill="rgba(227,200,118,.06)"/>`;
+          svg += `<text x="${(x0 + x1) / 2}" y="${H - 6}" text-anchor="middle" font-size="9" letter-spacing="1.5" fill="rgba(227,200,118,.8)">⚡ CAOS</text>`;
+        }
+
+        cols.forEach((c, i) => {
+          let mostrar = true;
+          if(c.kind === 'prev' && normales.length > 12){
+            const j = normales.indexOf(c);
+            mostrar = j % 3 === 0 || j === normales.length - 1;
+          }
+          if(mostrar){
+            const txt = `J${c.n}`;
+            svg += `<text x="${c.x}" y="${padT - 8}" text-anchor="middle" font-size="9.5" fill="${c.kind === 'real' ? 'rgba(243,239,226,.7)' : 'rgba(227,200,118,.85)'}">${txt}</text>`;
+          }
+        });
+
+        equiposNombres.forEach(t => {
+          const pts = cols.map(c => ({ x: c.x, y: y(c.pos[t]), p: c.pos[t], n: c.n, kind: c.kind }));
+          const reals = pts.filter(p => p.kind === 'real');
+          const futuros = pts.filter(p => p.kind !== 'real');
+          const trazo = arr => arr.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+          const desdeAqui = reals.length ? [reals[reals.length - 1], ...futuros] : futuros;
+          const col = colorDe[t];
+          const ultimo = pts[pts.length - 1];
+          const nombreCorto = t.length > 15 ? t.slice(0, 14) + '…' : t;
+          svg += `<g class="linea ${resaltado === t ? 'sel' : ''}" data-eq="${t}">`;
+          if(reals.length > 1) svg += `<path d="${trazo(reals)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+          if(desdeAqui.length > 1) svg += `<path d="${trazo(desdeAqui)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>`;
+          pts.forEach(p => {
+            svg += `<circle cx="${p.x}" cy="${p.y}" r="3" fill="${p.kind === 'real' ? col : '#0f2a1c'}" stroke="${col}" stroke-width="1.6"><title>${t} · J${p.n} · ${p.p}º</title></circle>`;
+          });
+          if(ultimo) svg += `<text x="${ultimo.x + 10}" y="${ultimo.y + 3.5}" font-size="10.5" fill="${col}">${ultimo.p}º ${nombreCorto}</text>`;
+          svg += '</g>';
+        });
+
+        const scroll = document.getElementById('predScroll');
+        const previo = scroll.scrollLeft;
+        scroll.innerHTML = `<svg class="pred-svg ${resaltado ? 'hay-sel' : ''}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trayectoria prevista de la clasificación">${svg}</svg>`;
+        if(primerGrafico && xAhora !== null){
+          scroll.scrollLeft = Math.max(0, xAhora - 90);
+          primerGrafico = false;
+        } else {
+          scroll.scrollLeft = previo;
+        }
+
+        document.getElementById('predLeyenda').innerHTML = equiposNombres.map(t =>
+          `<button type="button" class="pred-chip ${resaltado === t ? 'sel' : ''}" data-eq="${t}"><i style="background:${colorDe[t]}"></i>${t}</button>`).join('');
+      }
+
+      function pintarTabla(){
+        const base = ultimaBase, pasos = ultimosPasos;
+        const defs = [{ t: 'AHORA', tabla: base }];
+        const p36 = pasos.find(p => p.tipo === 'normal' && p.n === TOTAL_NORMALES);
+        if(p36) defs.push({ t: `J${TOTAL_NORMALES}`, tabla: p36.tabla });
+        const p37 = pasos.find(p => p.n === TOTAL_NORMALES + 1);
+        if(p37) defs.push({ t: `CAOS ${TOTAL_NORMALES + 1}`, tabla: p37.tabla });
+        defs.push({ t: 'FINAL', tabla: pasos[pasos.length - 1].tabla, final: true });
+        defs.forEach(d => { d.pos = posicionesDe(d.tabla); });
+        const orden = sortedStandings(defs[defs.length - 1].tabla).map(f => f.name);
+
+        let html = `<div class="pred-fila pred-cab" style="--cols:${defs.length}"><div></div><div>EQUIPO</div>${defs.map(d => `<div>${d.t}</div>`).join('')}</div>`;
+        orden.forEach((nombre, i) => {
+          const rank = i + 1;
+          const celdas = defs.map((d, k) => {
+            const pts = Math.round(d.tabla[nombre].pts);
+            let pie;
+            if(k === 0){
+              pie = `<small>${d.pos[nombre]}º</small>`;
+            } else {
+              const delta = defs[k - 1].pos[nombre] - d.pos[nombre];
+              pie = delta > 0 ? `<small class="sube">▲${delta}</small>` : delta < 0 ? `<small class="baja">▼${-delta}</small>` : '<small>=</small>';
+            }
+            return `<div class="pred-celda ${d.final ? 'final' : ''}"><b>${pts}</b>${pie}</div>`;
+          }).join('');
+          html += `
+            <div class="pred-fila" style="--cols:${defs.length}">
+              <div class="cur-medalla m${rank <= 3 ? rank : 0}">${romano(rank)}</div>
+              <div class="pred-eq equipo-clicable" data-team="${nombre}" tabindex="0" role="button">
+                <img src="${teamImg(nombre)}" alt="" onerror="this.style.visibility='hidden'"><span>${nombre}</span>
+              </div>
+              ${celdas}
+            </div>`;
+        });
+        document.getElementById('predTabla').innerHTML = html;
+      }
+
+      function pintarObjetivo(){
+        const equipo = objEquipo.value;
+        const posObjetivo = Number(objPos.value);
+        const out = document.getElementById('objResultado');
+        const final = ultimosPasos[ultimosPasos.length - 1].tabla;
+        const r = analizarObjetivo({
+          equipo, posObjetivo, tablaActual: ultimaBase, tablaFinal: final,
+          pendientes: ultimosPend, equipos: equiposNombres, modelo,
+        });
+        const redondo = Math.round;
+        const veredicto = (clase, texto) => `<div class="obj-veredicto"><span class="obj-etiqueta ${clase}">${texto}</span></div>`;
+        const yaEsta = r.posActual <= posObjetivo;
+        let html = '';
+
+        if(r.estado === 'proyectado'){
+          html += veredicto('bien', yaEsta ? 'Lo tiene' : 'Llega');
+          html += `<p><b>${equipo}</b> ${yaEsta ? `ya es ${r.posActual}º y` : `va ${r.posActual}º ahora, pero`} al ritmo que lleva acabaría <b>${r.posFinal}º</b> con unos <b>${redondo(r.ptsFinal)} pts</b>.</p>`;
+          if(r.siguiente && r.margen !== null){
+            html += r.margen < 1
+              ? `<p>Va muy justo: ${r.siguiente} le pisa los talones.</p>`
+              : `<p>Le saca unos <b>${redondo(r.margen)} pts</b> a ${r.siguiente}, que sería el siguiente.</p>`;
+          }
+        } else {
+          const clase = (r.dificultad === 'muy asumible' || r.dificultad === 'asumible') ? 'bien' : r.dificultad === 'complicado' ? 'medio' : 'mal';
+          html += veredicto(clase, r.estado === 'imposible' ? 'Imposible' : r.dificultad);
+          html += `<p><b>${equipo}</b> va ${r.posActual}º con ${r.ptsActual} pts${yaEsta ? '' : ` y el ${posObjetivo}º ahora es ${r.ocupanteActual} (${r.ptsOcupanteActual} pts)`}.</p>`;
+          html += `<p>Con su ritmo acabaría ${r.posFinal}º (≈${redondo(r.ptsFinal)} pts). Para ${yaEsta ? 'mantener' : 'quedar'} ${posObjetivo}º tiene que superar a ${r.rival} (≈${redondo(r.ptsRival)} pts): le hacen falta <b>${r.extra} ${pl(r.extra, 'punto', 'puntos')} más</b> de los previstos.</p>`;
+          if(r.estado === 'imposible'){
+            html += `<p>Ni ganando todo lo que queda llegaría: como mucho sumaría ${Math.floor(r.tope)} pts más de los previstos.</p>`;
+          } else {
+            if(r.normales > 0){
+              const e = Math.ceil(r.extra / 2), d = Math.ceil(r.extra / 3);
+              html += `<p>Es como convertir <b>${e} ${pl(e, 'empate', 'empates')}</b> en victoria o <b>${d} ${pl(d, 'derrota', 'derrotas')}</b> en victoria${r.caos > 0 ? `, o sacar unos ${r.extra * 10} puntos fantasy extra en las jornadas caos` : ''}.</p>`;
+            } else if(r.caos > 0){
+              html += `<p>Solo quedan jornadas caos: necesitaría unos <b>${r.extra * 10} puntos fantasy</b> más en total (cada punto de tabla son 10 de fantasy).</p>`;
+            }
+            const pct = Math.min(100, Math.round(r.extra / r.tope * 100));
+            html += `<div class="obj-esfuerzo"><i style="width:${pct}%;--ancho-total:${pct ? (10000 / pct).toFixed(0) : 100}%"></i></div>
+              <div class="obj-esfuerzo-txt"><span>Poco esfuerzo</span><span>${pct}% de lo que puede mejorar</span><span>Todo</span></div>`;
+          }
+        }
+        out.innerHTML = html;
+      }
+
+      renderPrediccion = function(base, rellenos, puntosSim){
+        try{
+          modelo = modeloFantasy(history, equiposNombres, puntosSim);
+          const pend = construirPendientes(rellenos);
+          if(!pend.length) return;
+          ultimaBase = base;
+          ultimosPend = pend;
+          ultimosPasos = predecirTemporada({ tabla: base, equipos: equiposNombres, modelo, pendientes: pend });
+          pintarGrafico();
+          pintarTabla();
+          pintarObjetivo();
+        }catch(err){
+          console.error(err);
+        }
+      };
+
+      contPred.onclick = e => {
+        const chip = e.target.closest('[data-eq]');
+        if(!chip || !ultimosPasos.length) return;
+        const t = chip.dataset.eq;
+        resaltado = resaltado === t ? null : t;
+        pintarGrafico();
+      };
+      objEquipo.onchange = objPos.onchange = () => { if(ultimosPasos.length) pintarObjetivo(); };
+      }
+
+      if(hayJornada){
+        document.getElementById('tituloSim').textContent = `Jornada ${cj.number}` + (cj.type==='caos' ? ' — Modo Caos' : '');
+        document.getElementById('eyebrowSim').textContent = cj.type==='caos' ? 'JORNADAS ESPECIALES' : 'JORNADA EN JUEGO';
+        document.getElementById('descSim').textContent = cj.type==='caos'
+          ? 'Cada equipo compite por su cuenta: sus puntos fantasy entre 10 (sin decimales) se suman directamente a la clasificación.'
+          : 'Introduce los puntos fantasy que crees que hará cada equipo y mira cómo se mueve la tabla en directo.';
+
+        cont.className = 'partidos';
+        if(cj.type === 'normal'){
+          cont.innerHTML = cj.matches.map((m,i)=>`
+            <div class="carta-partido" data-idx="${i}">
+              <div class="equipo-sim">
+                <span class="equipo-clicable bloque" data-team="${m.home}" tabindex="0" role="button">
+                  <img class="escudo-sim" src="${teamImg(m.home)}" alt="" onerror="this.style.visibility='hidden'">
+                  <div class="nombre-sim">${m.home}</div>
+                </span>
+                <input type="number" placeholder="Pts" data-lado="home" data-idx="${i}" aria-label="Puntos fantasy de ${m.home}">
+              </div>
+              <div class="vs">VS</div>
+              <div class="equipo-sim">
+                <span class="equipo-clicable bloque" data-team="${m.away}" tabindex="0" role="button">
+                  <img class="escudo-sim" src="${teamImg(m.away)}" alt="" onerror="this.style.visibility='hidden'">
+                  <div class="nombre-sim">${m.away}</div>
+                </span>
+                <input type="number" placeholder="Pts" data-lado="away" data-idx="${i}" aria-label="Puntos fantasy de ${m.away}">
+              </div>
+              <div class="resultado-live" id="live-${i}">— · —<small>resultado en directo</small></div>
+            </div>
+          `).join('');
+        } else {
+          cont.innerHTML = cj.matches.map((m,i)=>`
+            <div class="carta-caos" data-idx="${i}">
+              <span class="equipo-clicable bloque" data-team="${m.team}" tabindex="0" role="button">
+                <img class="escudo-sim" src="${teamImg(m.team)}" alt="" onerror="this.style.visibility='hidden'">
+                <div class="nombre-sim">${m.team}</div>
+              </span>
+              <div class="caos-info">
+                <input type="number" placeholder="Puntos fantasy" data-idx="${i}" aria-label="Puntos fantasy de ${m.team}">
+                <div class="caos-add" id="caosadd-${i}"></div>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function actualizarConPulso(el, nuevoHTML){
+          if(el.dataset.valor === nuevoHTML) return;
+          el.dataset.valor = nuevoHTML;
+          el.innerHTML = nuevoHTML;
+          el.classList.remove('cambio');
+          void el.offsetWidth;
+          el.classList.add('cambio');
+        }
+
+        function recalcular(){
+          const simulada = cloneTable(standingsBase);
+          const rellenos = new Set();
+          const puntosSim = {};
+          const anotar = (equipo, pts) => { (puntosSim[equipo] = puntosSim[equipo] || []).push(pts); };
+          if(cj.type === 'normal'){
+            cj.matches.forEach((m,i)=>{
+              const pHome = parseInt(document.querySelector(`input[data-lado="home"][data-idx="${i}"]`).value);
+              const pAway = parseInt(document.querySelector(`input[data-lado="away"][data-idx="${i}"]`).value);
+              const live = document.getElementById(`live-${i}`);
+              if(!isNaN(pHome) && !isNaN(pAway) && simulada[m.home] && simulada[m.away]){
+                const r = applyNormalMatch(simulada, m.home, m.away, pHome, pAway);
+                rellenos.add(i);
+                anotar(m.home, pHome);
+                anotar(m.away, pAway);
+                actualizarConPulso(live, `${r.gHome} — ${r.gAway}<small>resultado en directo</small>`);
+              } else {
+                actualizarConPulso(live, `— · —<small>resultado en directo</small>`);
+              }
+            });
+          } else {
+            cj.matches.forEach((m,i)=>{
+              const input = document.querySelector(`.carta-caos input[data-idx="${i}"]`);
+              const pts = parseInt(input.value);
+              const addEl = document.getElementById(`caosadd-${i}`);
+              if(!isNaN(pts) && simulada[m.team]){
+                const added = applyCaosResult(simulada, m.team, pts);
+                rellenos.add(m.team);
+                anotar(m.team, pts);
+                addEl.textContent = `+${added} pts reales`;
+              } else {
+                addEl.textContent = '';
+              }
+            });
+          }
+          renderTabla(simulada);
+          if(esActual) renderPrediccion(simulada, rellenos, puntosSim);
+        }
+        cont.oninput = recalcular;
+      } else {
+        document.getElementById('eyebrowSim').textContent = 'ASÍ VA LA LIGA';
+        document.getElementById('tituloSim').textContent = 'Proyección';
+        document.getElementById('descSim').textContent = 'Ahora mismo no hay ninguna jornada en juego. Esta es la proyección con la clasificación actual.';
+        cont.className = '';
+      }
+
+      if(esActual) renderPrediccion(standingsBase, new Set());
     }
 
-    // -- Histórico (línea de tiempo) --
-    const history = season.history || [];
     const selector = document.getElementById('selectorJornada');
     selector.innerHTML = '<option value="todas">Todas las jornadas</option>' +
       history.map(h => `<option value="${h.number}">Jornada ${h.number}${h.type==='caos'?' (Caos)':''}</option>`).join('');
@@ -1739,14 +3079,12 @@ LIGA_READY.then(() => {
       if(filtro && filtro !== 'todas'){
         items = history.filter(h => String(h.number) === String(filtro));
       } else {
-        items = [...history].reverse(); // cronológico inverso (última añadida primero)
+        items = [...history].reverse();
       }
       if(!items.length){
         lista.innerHTML = '<div class="vacio">Aún no hay jornadas registradas.</div>';
         return;
       }
-      // El primer nodo mostrado empieza abierto y destacado (es el más
-      // reciente, o el único si se ha filtrado por una jornada concreta).
       lista.innerHTML = items.map((j,i) => {
         const abierto = i === 0;
         return j.type === 'caos' ? nodoCaos(j, abierto) : nodoNormal(j, abierto);
@@ -1765,15 +3103,340 @@ LIGA_READY.then(() => {
     renderHistorico('todas');
     selector.onchange = () => renderHistorico(selector.value);
 
-    // -- Resalta la temporada activa en el menú --
+    /* ---------------- Calendario ---------------- */
+    const calSelect = document.getElementById('calEquipo');
+    const calToggle = document.getElementById('calToggle');
+    let calVerTerminadas = false;
+    let calVerProximas = false;
+    calSelect.innerHTML = '<option value="">Todos los equipos</option>' +
+      Object.keys(teams).map(n => `<option value="${n}">${n}</option>`).join('');
+
+    function renderCalendario(){
+      const lista = document.getElementById('listaCalendario');
+      const notaCal = document.getElementById('calNota');
+      const cal = calendarioDeducido(season);
+      const jugadas = new Map(history.map(h => [h.number, h]));
+      const ultimo = history.reduce((m, h) => Math.max(m, h.number), 0);
+      const enJuego = hayJornada ? cj.number : null;
+      const limite = esActual ? (enJuego || ultimo + 1) : Infinity;
+      const filtro = calSelect.value;
+      const numeros = esActual
+        ? Array.from({ length: TOTAL_JORNADAS }, (_, i) => i + 1)
+        : history.map(h => h.number).sort((a, b) => a - b);
+
+      const jornadas = numeros.map(n => {
+        const h = jugadas.get(n);
+        let estado;
+        if(h) estado = 'terminada';
+        else if(enJuego === n) estado = 'en-juego';
+        else if(n >= limite) estado = 'proxima';
+        else estado = 'sin-registrar';
+        return { n, h, estado };
+      });
+      const proximas = jornadas.filter(j => j.estado === 'en-juego' || j.estado === 'proxima');
+      const pasadas = jornadas.filter(j => j.estado === 'terminada' || j.estado === 'sin-registrar').reverse();
+
+      calToggle.hidden = !pasadas.length;
+      calToggle.setAttribute('aria-pressed', String(calVerTerminadas));
+      calToggle.textContent = calVerTerminadas ? 'Ocultar jornadas terminadas' : `Mostrar jornadas terminadas (${pasadas.length})`;
+
+      notaCal.hidden = !proximas.some(j => cal[j.n] && cal[j.n].previsto);
+      notaCal.textContent = 'Los cruces marcados como previstos se deducen del ciclo de la liga: cada 9 jornadas se repiten los mismos enfrentamientos.';
+
+      const escudo = n => `<img src="${teamImg(n)}" alt="" onerror="this.style.visibility='hidden'">`;
+      const eqHtml = (n, rev) => `<div class="eq ${rev ? 'rev' : ''} equipo-clicable bloque" data-team="${n}" tabindex="0" role="button">${rev ? `<span>${n}</span>${escudo(n)}` : `${escudo(n)}<span>${n}</span>`}</div>`;
+      const flechaCal = '<svg class="cal-flecha" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      function partidosDe(j){
+        if(j.estado === 'terminada') return j.h.matches;
+        if(j.estado === 'en-juego' && cj.type === 'normal') return cj.matches;
+        return cal[j.n] ? cal[j.n].matches : [];
+      }
+      const esCaos = j => j.n > TOTAL_NORMALES || (j.h && j.h.type === 'caos') || (j.estado === 'en-juego' && cj.type === 'caos');
+      const etiqueta = j => {
+        if(j.estado === 'en-juego') return '<span class="cal-tag vivo">EN JUEGO</span>';
+        if(j.estado === 'terminada') return '<span class="cal-tag hecha">TERMINADA</span>';
+        if(j.estado === 'sin-registrar') return '<span class="cal-tag">SIN REGISTRAR</span>';
+        return esCaos(j) ? '<span class="cal-tag caos">⚡ CAOS</span>' : '<span class="cal-tag">PRÓXIMA</span>';
+      };
+
+      function cuerpoCaos(j){
+        if(j.estado === 'terminada' && j.h.type === 'caos'){
+          const orden = [...j.h.matches].sort((a, b) => b.points - a.points);
+          return orden.map((m, i) => `
+            <div class="fila-caos-hist">
+              <div class="medalla">${romano(i + 1)}</div>
+              <span class="equipo-clicable bloque" data-team="${m.team}" tabindex="0" role="button">${escudo(m.team)}<div class="nom">${m.team}</div></span>
+              <div class="pt">+${m.added}<small>${m.points} pts</small></div>
+            </div>`).join('');
+        }
+        return `<div class="cal-caos-equipos">${Object.keys(teams).map(escudo).join('')}</div>
+          <div class="cal-caos-nota">Todos contra todos: no hay rivales directos. Los puntos fantasy entre 10 se suman a la tabla.</div>`;
+      }
+
+      function cuerpoNormal(j){
+        const ms = partidosDe(j);
+        if(!ms.length) return '<div class="cal-caos-nota">Todavía no se conocen los cruces de esta jornada.</div>';
+        return ms.map(m => {
+          const r = j.estado === 'terminada' ? m : null;
+          const marcador = r ? `${r.gHome} - ${r.gAway}<small>${r.pHome} · ${r.pAway} pts</small>` : 'VS';
+          return `<div class="fila-hist">${eqHtml(m.home, false)}<div class="marcador ${r ? '' : 'futuro'}">${marcador}</div>${eqHtml(m.away, true)}</div>`;
+        }).join('');
+      }
+
+      function tarjeta(j, abierto){
+        const caos = esCaos(j);
+        const previsto = !caos && j.estado === 'proxima' && cal[j.n] && cal[j.n].previsto;
+        return `
+          <div class="cal-j ${j.estado === 'en-juego' ? 'en-juego' : ''} ${j.estado === 'terminada' || j.estado === 'sin-registrar' ? 'terminada' : ''} ${abierto ? 'abierto' : ''}">
+            <div class="cal-cab" tabindex="0" role="button" aria-expanded="${abierto}">
+              <b>Jornada ${j.n}</b>
+              <span class="cal-resumen">${caos ? 'Modo caos' : previsto ? 'Cruces previstos' : ''}</span>
+              ${etiqueta(j)}
+              ${flechaCal}
+            </div>
+            <div class="cal-cuerpo"><div class="cal-cuerpo-in"><div class="cal-partidos">${caos ? cuerpoCaos(j) : cuerpoNormal(j)}</div></div></div>
+          </div>`;
+      }
+
+      function lineaEquipo(j){
+        const terminada = j.estado === 'terminada' || j.estado === 'sin-registrar';
+        const cls = terminada ? 'terminada' : '';
+        if(esCaos(j)){
+          if(j.estado === 'terminada' && j.h.type === 'caos'){
+            const m = j.h.matches.find(x => x.team === filtro);
+            return `<div class="cal-solo ${cls}"><span class="jj">J${j.n}</span><span class="rival"><span>Modo caos</span></span><span class="res">${m ? `+${m.added}<small>${m.points} pts</small>` : '—'}</span></div>`;
+          }
+          return `<div class="cal-solo ${cls}"><span class="jj">J${j.n}</span><span class="rival"><span>Modo caos · todos contra todos</span></span><span class="res">⚡</span></div>`;
+        }
+        const m = partidosDe(j).find(x => x.home === filtro || x.away === filtro);
+        if(!m) return `<div class="cal-solo ${cls}"><span class="jj">J${j.n}</span><span class="rival"><span>Descansa</span></span><span class="res">—</span></div>`;
+        const local = m.home === filtro;
+        const rival = local ? m.away : m.home;
+        let res;
+        if(j.estado === 'terminada'){
+          const pro = local ? m.gHome : m.gAway, aje = local ? m.gAway : m.gHome;
+          const pp = local ? m.pHome : m.pAway, pa = local ? m.pAway : m.pHome;
+          const c = pro > aje ? 'victoria' : pro < aje ? 'derrota' : 'empate';
+          res = `<span class="res ${c}">${pro} - ${aje}<small>${pp} · ${pa} pts</small></span>`;
+        } else {
+          const prev = cal[j.n] && cal[j.n].previsto && j.estado !== 'en-juego';
+          res = `<span class="res"><small style="font-size:.7rem;">${local ? 'LOCAL' : 'VISITANTE'}${prev ? ' · previsto' : ''}</small></span>`;
+        }
+        return `<div class="cal-solo ${cls}"><span class="jj">J${j.n}</span><span class="rival equipo-clicable" data-team="${rival}" tabindex="0" role="button">${escudo(rival)}<span>${rival}</span></span>${res}</div>`;
+      }
+
+      if(!jornadas.length){
+        lista.innerHTML = '<div class="vacio">Todavía no hay calendario.</div>';
+        return;
+      }
+
+      if(filtro){
+        let html = proximas.length ? `<div class="cal-solo-lista">${proximas.map(lineaEquipo).join('')}</div>` : '';
+        if(calVerTerminadas && pasadas.length){
+          html += `<div class="cal-sep">JORNADAS TERMINADAS</div><div class="cal-solo-lista">${pasadas.map(lineaEquipo).join('')}</div>`;
+        }
+        lista.innerHTML = html || '<div class="vacio">No quedan jornadas por jugar.</div>';
+        return;
+      }
+
+      const visibles = calVerProximas ? proximas : proximas.slice(0, 2);
+      let html = visibles.map((j, i) => tarjeta(j, i < 2)).join('');
+      if(proximas.length > 2){
+        html += `<button type="button" class="cal-mas" id="calMas" aria-expanded="${calVerProximas}">
+          <span>${calVerProximas ? 'Ocultar las demás jornadas' : `Ver las ${proximas.length - 2} jornadas siguientes`}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="${calVerProximas ? 'transform:rotate(180deg)' : ''}"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>`;
+      }
+      if(!proximas.length) html = '<div class="vacio">No quedan jornadas por jugar.</div>';
+      if(calVerTerminadas && pasadas.length){
+        html += `<div class="cal-sep">JORNADAS TERMINADAS</div>` + pasadas.map(j => tarjeta(j, false)).join('');
+      }
+      lista.innerHTML = html;
+    }
+
+    calSelect.onchange = renderCalendario;
+    calToggle.onclick = () => { calVerTerminadas = !calVerTerminadas; renderCalendario(); };
+    document.getElementById('listaCalendario').onclick = e => {
+      if(e.target.closest('[data-team]')) return;
+      if(e.target.closest('#calMas')){ calVerProximas = !calVerProximas; renderCalendario(); return; }
+      const cab = e.target.closest('.cal-cab');
+      if(!cab) return;
+      const j = cab.closest('.cal-j');
+      const abrir = !j.classList.contains('abierto');
+      j.classList.toggle('abierto', abrir);
+      cab.setAttribute('aria-expanded', String(abrir));
+    };
+    document.getElementById('listaCalendario').onkeydown = e => {
+      if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('cal-cab')){
+        e.preventDefault();
+        e.target.click();
+      }
+    };
+    renderCalendario();
+
+    /* ---------------- Comparador de equipos ---------------- */
+    const cmpA = document.getElementById('cmpA');
+    const cmpB = document.getElementById('cmpB');
+    const cmpCont = document.getElementById('cmpContenido');
+    const ordenReal = sortedStandings(standingsBase).map(f => f.name);
+    const opcionesCmp = ordenReal.map(n => `<option value="${n}">${n}</option>`).join('');
+    cmpA.innerHTML = opcionesCmp;
+    cmpB.innerHTML = opcionesCmp;
+    cmpA.value = ordenReal[0] || '';
+    cmpB.value = ordenReal[1] || ordenReal[0] || '';
+
+    function pintarComparador(){
+      const a = cmpA.value, b = cmpB.value;
+      if(!a || !b){ cmpCont.innerHTML = ''; return; }
+      if(a === b){
+        cmpCont.innerHTML = '<div class="vacio">Elige dos equipos distintos para compararlos.</div>';
+        return;
+      }
+      const ta = standingsBase[a], tb = standingsBase[b];
+      const pa = partidosDeEquipo(history, a), pb = partidosDeEquipo(history, b);
+      const fantasy = ps => ps.reduce((s, p) => s + (p.caos ? p.points : p.ptsPropio), 0);
+      const fa = fantasy(pa), fb = fantasy(pb);
+      const mediaF = (f, ps) => ps.length ? Math.round(f / ps.length * 10) / 10 : 0;
+      const posDe = n => ordenReal.indexOf(n) + 1;
+      const dg = t => t.gf - t.gc;
+      const fmt = v => String(v).replace('.', ',');
+
+      const filas = [
+        ['Posición', posDe(a), posDe(b), true, v => `${v}º`],
+        ['Puntos', ta.pts, tb.pts],
+        ['Victorias', ta.g, tb.g],
+        ['Empates', ta.e, tb.e],
+        ['Derrotas', ta.p, tb.p, true],
+        ['Goles a favor', ta.gf, tb.gf],
+        ['Goles en contra', ta.gc, tb.gc, true],
+        ['Dif. de goles', dg(ta), dg(tb), false, v => (v > 0 ? '+' : '') + v],
+        ['Puntos fantasy', fa, fb],
+        ['Media fantasy', mediaF(fa, pa), mediaF(fb, pb), false, fmt],
+      ];
+
+      const barras = filas.map(([titulo, va, vb, menorMejor, formato]) => {
+        const f = formato || (v => v);
+        const mejorA = menorMejor ? va < vb : va > vb;
+        const mejorB = menorMejor ? vb < va : vb > va;
+        let sa = va, sb = vb;
+        if(menorMejor){ sa = vb; sb = va; }
+        if(!menorMejor && (va < 0 || vb < 0)){ const m = Math.min(va, vb); sa = va - m + 1; sb = vb - m + 1; }
+        const total = sa + sb;
+        const pctA = total > 0 ? Math.round(sa / total * 100) : 50;
+        const igual = va === vb;
+        return `
+          <div class="cmp-fila">
+            <div class="v ${mejorA ? 'gana' : ''}">${f(va)}</div>
+            <div class="cmp-centro"><div class="eti">${titulo}</div>
+              <div class="cmp-split"><i class="a ${igual ? 'flojo' : ''}" style="width:${pctA}%"></i><i class="b ${igual ? 'flojo' : ''}" style="width:${100 - pctA}%"></i></div></div>
+            <div class="v ${mejorB ? 'gana' : ''}">${f(vb)}</div>
+          </div>`;
+      }).join('');
+
+      const escudoCmp = n => `<img class="cmp-escudo" src="${teamImg(n)}" alt="" onerror="this.style.visibility='hidden'">`;
+      const duelo = `
+        <div class="cmp-duelo">
+          <div><span class="equipo-clicable" data-team="${a}" tabindex="0" role="button">${escudoCmp(a)}<div class="cmp-nombre">${a}</div></span></div>
+          <div class="cmp-vs">VS</div>
+          <div><span class="equipo-clicable" data-team="${b}" tabindex="0" role="button">${escudoCmp(b)}<div class="cmp-nombre">${b}</div></span></div>
+        </div>`;
+
+      const duelos = [];
+      [...history].sort((x, y) => x.number - y.number).forEach(j => {
+        if(j.type === 'caos') return;
+        const m = j.matches.find(x => (x.home === a && x.away === b) || (x.home === b && x.away === a));
+        if(m) duelos.push({ jornada: j.number, m });
+      });
+      let vA = 0, vB = 0, emp = 0;
+      duelos.forEach(({ m }) => {
+        const gA = m.home === a ? m.gHome : m.gAway, gB = m.home === a ? m.gAway : m.gHome;
+        if(gA > gB) vA++; else if(gB > gA) vB++; else emp++;
+      });
+      const filasDuelo = duelos.map(({ jornada, m }) => `
+        <div class="fila-hist">
+          <span class="cp-j" style="font-family:'Cinzel',serif;font-size:.64rem;color:var(--oro-300);width:2rem;flex:none;">J${jornada}</span>
+          <div class="eq"><span>${m.home}</span></div>
+          <div class="marcador">${m.gHome} - ${m.gAway}<small>${m.pHome} · ${m.pAway} pts</small></div>
+          <div class="eq rev"><span>${m.away}</span></div>
+        </div>`).join('');
+      let proximo = '';
+      if(esActual){
+        const calendario = calendarioDeducido(season);
+        const limite = hayJornada ? cj.number : ultimoNumero() + 1;
+        for(let n = limite; n <= TOTAL_NORMALES; n++){
+          const ms = hayJornada && n === cj.number && cj.type === 'normal' ? cj.matches : (calendario[n] ? calendario[n].matches : []);
+          if(ms.some(x => (x.home === a && x.away === b) || (x.home === b && x.away === a))){
+            const prev = !(hayJornada && n === cj.number) && calendario[n] && calendario[n].previsto;
+            proximo = `<div class="cmp-proximo">Próximo cara a cara: <b style="color:var(--oro-400)">jornada ${n}</b>${prev ? ' (previsto)' : ''}</div>`;
+            break;
+          }
+        }
+      }
+      function ultimoNumero(){ return history.reduce((m, h) => Math.max(m, h.number), 0); }
+
+      const mapa = (ps) => { const o = {}; ps.forEach(p => { o[p.jornada] = p; }); return o; };
+      const ma = mapa(pa), mb = mapa(pb);
+      const jornadas = [...history].map(h => h.number).sort((x, y) => x - y);
+      const resDe = p => p.caos ? 'caos' : p.propio > p.ajeno ? 'victoria' : p.propio < p.ajeno ? 'derrota' : 'empate';
+      const letra = p => p.caos ? '⚡' : p.propio > p.ajeno ? 'G' : p.propio < p.ajeno ? 'P' : 'E';
+      const ptsJ = p => p.caos ? p.added : (p.propio > p.ajeno ? 3 : p.propio === p.ajeno ? 1 : 0);
+      const describe = (n, p) => {
+        if(!p) return `${n}: sin datos`;
+        if(p.caos) return `${n}: caos +${p.added} (${p.points} pts)`;
+        const verbo = p.propio > p.ajeno ? 'ganó' : p.propio < p.ajeno ? 'perdió' : 'empató';
+        return `${n} ${verbo} ${p.propio}-${p.ajeno} ${p.propio === p.ajeno ? 'con' : p.propio > p.ajeno ? 'a' : 'con'} ${p.rival}`;
+      };
+      let mejorA = 0, mejorB = 0, iguales = 0;
+      const tira = jornadas.map(n => {
+        const x = ma[n], y = mb[n];
+        if(!x || !y) return '';
+        const dx = ptsJ(x), dy = ptsJ(y);
+        if(dx > dy) mejorA++; else if(dy > dx) mejorB++; else iguales++;
+        const tip = `J${n} · ${describe(a, x)}  |  ${describe(b, y)}`;
+        return `<button type="button" class="cmp-j" data-tip="${tip.replace(/"/g, '&quot;')}" aria-label="${tip.replace(/"/g, '&quot;')}">
+          <span class="n">J${n}</span><span class="c ${resDe(x)}">${letra(x)}</span><span class="c ${resDe(y)}">${letra(y)}</span></button>`;
+      }).join('');
+
+      cmpCont.innerHTML = `
+        ${duelo}
+        <div class="pred-bloque">${barras}</div>
+        <div class="pred-bloque">
+          <div class="pred-bloque-titulo">Cara a cara</div>
+          <div class="cmp-resumen">
+            <div><b>${vA}</b><span>${a.length > 14 ? a.slice(0, 13) + '…' : a}</span></div>
+            <div><b>${emp}</b><span>Empates</span></div>
+            <div><b>${vB}</b><span>${b.length > 14 ? b.slice(0, 13) + '…' : b}</span></div>
+          </div>
+          ${duelos.length ? filasDuelo : '<div class="ficha-vacio" style="padding:.8rem 0;">Todavía no se han enfrentado.</div>'}
+          ${proximo}
+        </div>
+        <div class="pred-bloque">
+          <div class="pred-bloque-titulo">Jornada a jornada</div>
+          <div class="cmp-leyenda"><span><b>G</b> ganó</span><span><b>E</b> empató</span><span><b>P</b> perdió</span><span><b>⚡</b> caos</span><span>arriba: ${a} · abajo: ${b}</span></div>
+          <div class="mb"><div class="cmp-tira">${tira}</div><div class="mb-cap" aria-live="polite">Toca una jornada para ver qué hizo cada uno</div></div>
+          <div class="cmp-resumen" style="margin-top:.9rem;">
+            <div><b>${mejorA}</b><span>Mejor ${a.length > 12 ? a.slice(0, 11) + '…' : a}</span></div>
+            <div><b>${iguales}</b><span>Igualados</span></div>
+            <div><b>${mejorB}</b><span>Mejor ${b.length > 12 ? b.slice(0, 11) + '…' : b}</span></div>
+          </div>
+          <div class="pred-nota">Se compara lo que suma cada uno en la misma jornada (3 victoria, 1 empate; en caos, lo que sumen).</div>
+        </div>`;
+    }
+    cmpA.onchange = cmpB.onchange = pintarComparador;
+    document.getElementById('cmpIntercambiar').onclick = () => {
+      const t = cmpA.value; cmpA.value = cmpB.value; cmpB.value = t;
+      pintarComparador();
+    };
+    pintarComparador();
+
+
     document.querySelectorAll('#selectorTemporadas [data-season]').forEach(btn=>{
       btn.style.color = (btn.dataset.season === key) ? 'var(--oro-400)' : '';
     });
   }
 
   /* ---------------- Selector de temporadas ---------------- */
-  // Solo se muestra si hay más de una temporada cargada en data.js; queda
-  // ya preparado para cuando exista la Temporada II, III, etc.
   const seasonKeys = Object.keys(LIGA_DATA.seasons);
   if(seasonKeys.length > 1){
     const contTemp = document.getElementById('selectorTemporadas');
@@ -1794,7 +3457,7 @@ LIGA_READY.then(() => {
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   const esIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  let promptInstalar = null; // solo lo entregan Chrome/Edge/Samsung Internet en Android y escritorio
+  let promptInstalar = null;
 
   const modalIOS = document.getElementById('modalInstalarIOS');
   function abrirInstalarIOS(){ modalIOS.classList.add('abierto'); }
@@ -1853,6 +3516,202 @@ LIGA_READY.then(() => {
   }
 
   cargarTemporada(LIGA_DATA.currentSeason);
+
+  /* ---------------- Avisos ---------------- */
+  const modalAvisos = document.getElementById('modalAvisos');
+  const btnAvisos = document.getElementById('btnAvisos');
+  const campanaPunto = document.getElementById('campanaPunto');
+  const CLAVE_VISTOS = 'liga_imperium_avisos_vistos';
+  const CLAVE_FECHAS = 'liga_imperium_avisos_fechas';
+  const CLAVE_NOTIF = 'liga_imperium_avisos_notificados';
+  const leerLS = (k, def) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v === null ? def : v; }catch(e){ return def; } };
+  const guardarLS = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const escAviso = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  const configAvisos = (LIGA_DATA.notificaciones && LIGA_DATA.notificaciones.config) || {};
+  const plantillaJornada = Object.assign(
+    { activa: true, titulo: 'Jornada {n} jugada', texto: 'Ya están los resultados de la jornada {n}. Mira cómo ha quedado la tabla.' },
+    configAvisos.jornada || {}
+  );
+  const avisosPropios = (LIGA_DATA.notificaciones && Array.isArray(LIGA_DATA.notificaciones.items)) ? LIGA_DATA.notificaciones.items : [];
+
+  const listaAvisos = [];
+  const temporadaAvisos = LIGA_DATA.seasons[LIGA_DATA.currentSeason];
+  if(plantillaJornada.activa && temporadaAvisos && temporadaAvisos.history && temporadaAvisos.history.length){
+    const evo = evolucionPosiciones(temporadaAvisos.history, temporadaAvisos.teams);
+    [...temporadaAvisos.history].sort((a, b) => b.number - a.number).slice(0, 4).forEach(h => {
+      const idx = evo.jornadas.indexOf(h.number);
+      const lider = Object.keys(temporadaAvisos.teams).find(t => evo.posiciones[t][idx] === 1) || '';
+      const rellenar = s => String(s).replace(/\{n\}/g, h.number).replace(/\{lider\}/g, lider);
+      listaAvisos.push({
+        id: `j-${LIGA_DATA.currentSeason}-${h.number}`, icono: h.type === 'caos' ? '⚡' : '⚽',
+        titulo: rellenar(plantillaJornada.titulo), texto: rellenar(plantillaJornada.texto), imagen: '', numero: h.number,
+      });
+    });
+  }
+  avisosPropios.forEach(p => {
+    listaAvisos.push({ id: 'c-' + p.id, icono: p.icono || '📣', titulo: p.titulo || 'Aviso', texto: p.texto || '', imagen: p.imagen || '', fecha: p.fecha || null });
+  });
+
+  let vistosAvisos = leerLS(CLAVE_VISTOS, null);
+  const fechasAvisos = leerLS(CLAVE_FECHAS, {});
+  const primeraVezAvisos = vistosAvisos === null;
+  if(primeraVezAvisos){
+    vistosAvisos = listaAvisos.map(a => a.id);
+    guardarLS(CLAVE_VISTOS, vistosAvisos);
+    guardarLS(CLAVE_NOTIF, vistosAvisos.slice());
+  }
+  listaAvisos.forEach(a => {
+    if(a.fecha){ a.ts = Date.parse(a.fecha) || 0; return; }
+    if(fechasAvisos[a.id] === undefined) fechasAvisos[a.id] = primeraVezAvisos ? 0 : Date.now();
+    a.ts = fechasAvisos[a.id];
+  });
+  guardarLS(CLAVE_FECHAS, fechasAvisos);
+  listaAvisos.sort((a, b) => (b.ts - a.ts) || ((b.numero || 0) - (a.numero || 0)));
+
+  function hace(ts){
+    if(!ts) return '';
+    const s = (Date.now() - ts) / 1000;
+    if(s < 60) return 'ahora mismo';
+    const m = s / 60;
+    if(m < 60) return `hace ${Math.floor(m)} min`;
+    const h = m / 60;
+    if(h < 24) return `hace ${Math.floor(h)} h`;
+    const d = Math.floor(h / 24);
+    if(d < 7) return `hace ${d} ${d === 1 ? 'día' : 'días'}`;
+    return new Date(ts).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  }
+
+  function actualizarCampana(){
+    const sinVer = listaAvisos.filter(a => !vistosAvisos.includes(a.id)).length;
+    campanaPunto.hidden = !sinVer;
+    campanaPunto.textContent = sinVer > 9 ? '9+' : String(sinVer);
+  }
+
+  function imagenAviso(src){
+    if(!src || !/^(https?:\/\/|[\w./%-]+$)/.test(src)) return '';
+    return `<img src="${escAviso(src)}" alt="" loading="lazy" onerror="this.style.display='none'">`;
+  }
+
+  function pintarAvisos(){
+    const lista = document.getElementById('avLista');
+    const nuevos = new Set(listaAvisos.filter(a => !vistosAvisos.includes(a.id)).map(a => a.id));
+    if(!listaAvisos.length){
+      lista.innerHTML = '<div class="av-vacio">Todavía no hay avisos.</div>';
+    } else {
+      let primero = true;
+      lista.innerHTML = listaAvisos.map(a => {
+        const abre = primero && nuevos.has(a.id);
+        if(abre) primero = false;
+        return `
+          <div class="av-item ${nuevos.has(a.id) ? 'nuevo' : ''} ${abre ? 'abierto' : ''}">
+            <div class="av-cab" tabindex="0" role="button" aria-expanded="${abre}">
+              <div class="av-icono">${escAviso(a.icono)}</div>
+              <div class="av-tit"><b>${escAviso(a.titulo)}</b><small>${hace(a.ts) || (a.numero ? 'Jornada ' + a.numero : '')}</small></div>
+              ${nuevos.has(a.id) ? '<span class="av-punto"></span>' : ''}
+            </div>
+            <div class="av-cuerpo"><div class="av-cuerpo-in"><div class="av-texto">${escAviso(a.texto).replace(/\n/g, '<br>')}${imagenAviso(a.imagen)}</div></div></div>
+          </div>`;
+      }).join('');
+    }
+    vistosAvisos = listaAvisos.map(a => a.id);
+    guardarLS(CLAVE_VISTOS, vistosAvisos);
+    actualizarCampana();
+  }
+
+  const CLAVE_DISP = 'liga_imperium_avisos_dispositivo';
+  const avisosDispositivoOn = () => leerLS(CLAVE_DISP, 'on') !== 'off';
+
+  function pintarPermisoAvisos(){
+    const caja = document.getElementById('avPermiso');
+    if(!('Notification' in window)){ caja.innerHTML = ''; return; }
+    if(Notification.permission === 'granted'){
+      const on = avisosDispositivoOn();
+      caja.innerHTML = `<div class="av-permiso"><span>Avisos del dispositivo ${on ? 'activados: te llegan al abrir la liga si hay algo nuevo.' : 'desactivados.'}</span><button type="button" id="btnAlternarAvisos">${on ? 'Desactivar' : 'Activar'}</button></div>`;
+    } else if(Notification.permission === 'denied'){
+      caja.innerHTML = '<div class="av-permiso"><span>Los avisos del dispositivo están bloqueados en los ajustes del navegador.</span></div>';
+    } else {
+      caja.innerHTML = '<div class="av-permiso"><span>Activa los avisos del dispositivo para enterarte cuando haya algo nuevo.</span><button type="button" id="btnActivarAvisos">Activar</button></div>';
+    }
+  }
+
+  function abrirAvisos(){
+    cerrarMenu();
+    pintarPermisoAvisos();
+    pintarAvisos();
+    modalAvisos.classList.add('abierto');
+  }
+  function cerrarAvisos(){ modalAvisos.classList.remove('abierto'); }
+
+  btnAvisos.addEventListener('click', abrirAvisos);
+  document.getElementById('btnCerrarAvisos').addEventListener('click', cerrarAvisos);
+  modalAvisos.addEventListener('click', e => {
+    if(e.target === modalAvisos){ cerrarAvisos(); return; }
+    if(e.target.id === 'btnActivarAvisos'){
+      Notification.requestPermission().then(p => {
+        if(p === 'granted') guardarLS(CLAVE_DISP, 'on');
+        pintarPermisoAvisos();
+      }).catch(() => {});
+      return;
+    }
+    if(e.target.id === 'btnAlternarAvisos'){
+      guardarLS(CLAVE_DISP, avisosDispositivoOn() ? 'off' : 'on');
+      pintarPermisoAvisos();
+      return;
+    }
+    const cab = e.target.closest('.av-cab');
+    if(cab){
+      const item = cab.closest('.av-item');
+      const abrir = !item.classList.contains('abierto');
+      item.classList.toggle('abierto', abrir);
+      cab.setAttribute('aria-expanded', String(abrir));
+    }
+  });
+  modalAvisos.addEventListener('keydown', e => {
+    if((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('av-cab')){
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  function avisarDelDispositivo(){
+    if(!('Notification' in window) || Notification.permission !== 'granted' || !avisosDispositivoOn()) return;
+    const ya = leerLS(CLAVE_NOTIF, []);
+    const pendientes = listaAvisos.filter(a => !ya.includes(a.id)).slice(0, 3);
+    guardarLS(CLAVE_NOTIF, listaAvisos.map(a => a.id));
+    pendientes.forEach(a => {
+      const opciones = { body: a.texto.slice(0, 140), icon: 'icon-192.png', tag: a.id };
+      try{
+        if('serviceWorker' in navigator){
+          navigator.serviceWorker.getRegistration().then(reg => {
+            if(reg) reg.showNotification(a.titulo, opciones); else new Notification(a.titulo, opciones);
+          }).catch(() => {});
+        } else {
+          new Notification(a.titulo, opciones);
+        }
+      }catch(e){}
+    });
+  }
+
+  actualizarCampana();
+  if(!campanaPunto.hidden) setTimeout(() => btnAvisos.classList.add('suena'), 900);
+  avisarDelDispositivo();
+
+  const appInstalada = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if(appInstalada && 'Notification' in window && Notification.permission === 'default' && !leerLS('liga_imperium_avisos_preguntado', false)){
+    document.addEventListener('pointerdown', () => {
+      guardarLS('liga_imperium_avisos_preguntado', true);
+      try{ Notification.requestPermission(); }catch(e){}
+    }, { once: true });
+  }
+
+  ['click', 'mouseover', 'focusin'].forEach(ev => {
+    document.getElementById('comparador').addEventListener(ev, e => {
+      const tip = e.target.closest('[data-tip]');
+      if(tip) mostrarTip(tip);
+    });
+  });
+
 });
 </script>
 </body>
