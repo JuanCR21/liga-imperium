@@ -1221,27 +1221,104 @@
   .curiosidades-grid{grid-auto-rows:minmax(186px,auto);}
   .curiosidad-card.ancha{display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr)) auto;align-items:stretch;justify-items:stretch;}
   .curiosidad-card.ancha .pf-cab{margin-bottom:.4rem;}
-  .curiosidad-card.ancha .pf-top{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;padding:.45rem 0 0;}
+  .curiosidad-card.ancha .pf-top{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;overflow:hidden;padding:.45rem 0 0;}
   .curiosidad-card.ancha .pf-linea{
-    display:flex;align-items:center;gap:.4rem;width:100%;min-width:0;box-sizing:border-box;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;
+    width:100%;min-width:0;box-sizing:border-box;
   }
   .curiosidad-card.ancha .pf-escudo{
-    display:flex;align-items:center;justify-content:center;min-height:2.5rem;max-height:3rem;
-    overflow:visible;
+    display:flex;align-items:center;justify-content:center;width:100%;height:4.5rem;min-height:0;max-height:4.5rem;
+    overflow:hidden;
   }
   .curiosidad-card.ancha .pf-escudo img{
-    display:block;position:static;transform:none;width:auto;height:2.8rem;max-width:88%;
-    aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:transparent;
+    display:block;position:static;transform:none;width:auto;height:100%;max-width:100%;max-height:100%;
+    aspect-ratio:auto;object-fit:contain;border:0;border-radius:0;background:transparent;flex:none;
   }
-  .curiosidad-card.ancha .pf-linea .cur-medalla{flex:none;}
+  .curiosidad-card.ancha .pf-linea .cur-medalla{flex:none;justify-self:start;}
   .curiosidad-card.ancha .pf-linea .pf-nombre{
-    flex:1 1 0%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    text-align:center;justify-self:stretch;
   }
   .curiosidad-card.ancha .pf-linea .pf-pts{
-    flex:0 0 auto;white-space:nowrap;margin-left:auto;text-align:right;
+    white-space:nowrap;margin-left:0;text-align:right;justify-self:end;
   }
   .curiosidad-card.ancha .pf-top .pf-nombre{font-size:.95rem;}
   .curiosidad-card.ancha .cur-ver{padding-top:.5rem;margin-top:0;}
+  @media (max-width:639px){
+    .curiosidad-card.ancha .pf-top{padding:.35rem 0 0;}
+    .curiosidad-card.ancha .pf-escudo{height:4.5rem;min-height:0;max-height:4.5rem;}
+    .curiosidad-card.ancha .pf-escudo img{height:100%;max-height:100%;max-width:100%;}
+  }
+  @media (max-width:639px) and (orientation:portrait){
+    .curiosidad-card.ancha{
+      grid-template-columns:minmax(0,1fr);
+      width:100%;
+      min-width:0;
+      box-sizing:border-box;
+      padding:1rem .9rem;
+    }
+    .curiosidad-card.ancha>.pf-cab,
+    .curiosidad-card.ancha>.pf-top,
+    .curiosidad-card.ancha>.cur-ver{
+      grid-column:1;
+      width:100%;
+      min-width:0;
+      max-width:100%;
+      box-sizing:border-box;
+    }
+    .curiosidad-card.ancha>.pf-cab{
+      padding-bottom:.55rem;
+      border-bottom:1px solid var(--linea);
+      margin-bottom:.2rem;
+    }
+    .curiosidad-card.ancha .pf-top{
+      display:flex;
+      flex-direction:column;
+      align-items:stretch;
+      gap:.35rem;
+      padding:.5rem 0;
+      border-top:0;
+      border-bottom:1px solid var(--linea);
+    }
+    .curiosidad-card.ancha .pf-linea{
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) auto;
+      align-items:center;
+      gap:.5rem;
+      width:100%;
+      min-width:0;
+      box-sizing:border-box;
+    }
+    .curiosidad-card.ancha .pf-linea .pf-nombre{
+      min-width:0;
+      width:100%;
+      font-size:clamp(.95rem,3.8vw,1.12rem);
+      text-align:center;
+    }
+    .curiosidad-card.ancha .pf-linea .pf-pts{
+      justify-self:end;
+      margin-left:0;
+      font-size:clamp(1rem,4vw,1.2rem);
+      text-align:right;
+    }
+    .curiosidad-card.ancha .pf-escudo{
+      width:100%;
+      height:4.5rem;
+      min-height:4.5rem;
+      max-height:4.5rem;
+    }
+    .curiosidad-card.ancha .pf-escudo img{
+      width:auto;
+      height:100%;
+      max-width:100%;
+      max-height:100%;
+      object-fit:contain;
+    }
+    .curiosidad-card.ancha .cur-ver{
+      text-align:center;
+      padding-top:.65rem;
+    }
+  }
 </style>
 </head>
 <body>
@@ -3621,17 +3698,67 @@ LIGA_READY.then(() => {
 
   const CLAVE_DISP = 'liga_imperium_avisos_dispositivo';
   const avisosDispositivoOn = () => leerLS(CLAVE_DISP, 'on') !== 'off';
+  const PUSH_API_URL = 'https://liga-imperium-api.juanchicharro2007.workers.dev';
+
+  function base64UrlBytes(valor){
+    const normal = String(valor).replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(normal + '='.repeat((4 - normal.length % 4) % 4));
+    return Uint8Array.from(bin, c => c.charCodeAt(0));
+  }
+
+  async function registrarPush(){
+    if(!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) throw new Error('Este navegador no admite notificaciones push.');
+    if(location.protocol !== 'https:' && location.hostname !== 'localhost') throw new Error('Las notificaciones push necesitan HTTPS.');
+    const permiso = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+    if(permiso !== 'granted') throw new Error('No se ha concedido permiso para las notificaciones.');
+    const registro = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const claveRespuesta = await fetch(`${PUSH_API_URL}/push/public-key`, {cache:'no-store'});
+    const claveDatos = await claveRespuesta.json().catch(()=>({}));
+    if(!claveRespuesta.ok || !claveDatos.publicKey) throw new Error(claveDatos.error || 'No se pudo obtener la clave de notificaciones.');
+    const claveActual = base64UrlBytes(claveDatos.publicKey);
+    let suscripcion = await registro.pushManager.getSubscription();
+    if(suscripcion){
+      const claveGuardada = suscripcion.options && suscripcion.options.applicationServerKey;
+      const igual = claveGuardada && new Uint8Array(claveGuardada).join() === claveActual.join();
+      if(!igual){
+        await suscripcion.unsubscribe().catch(()=>{});
+        suscripcion = null;
+      }
+    }
+    if(!suscripcion){
+      suscripcion = await registro.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:claveActual});
+    }
+    const respuesta = await fetch(`${PUSH_API_URL}/push/subscribe`, {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(suscripcion)
+    });
+    const resultado = await respuesta.json().catch(()=>({}));
+    if(!respuesta.ok || !resultado.ok) throw new Error(resultado.error || `No se pudo registrar el dispositivo (${respuesta.status}).`);
+    guardarLS(CLAVE_DISP, 'on');
+  }
+
+  async function quitarPush(){
+    const registro = await navigator.serviceWorker.getRegistration();
+    if(registro){
+      const suscripcion = await registro.pushManager.getSubscription();
+      if(suscripcion){
+        await fetch(`${PUSH_API_URL}/push/unsubscribe`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:suscripcion.endpoint})}).catch(()=>{});
+        await suscripcion.unsubscribe().catch(()=>{});
+      }
+    }
+    guardarLS(CLAVE_DISP, 'off');
+  }
 
   function pintarPermisoAvisos(){
     const caja = document.getElementById('avPermiso');
     if(!('Notification' in window)){ caja.innerHTML = ''; return; }
     if(Notification.permission === 'granted'){
       const on = avisosDispositivoOn();
-      caja.innerHTML = `<div class="av-permiso"><span>Avisos del dispositivo ${on ? 'activados: te llegan al abrir la liga si hay algo nuevo.' : 'desactivados.'}</span><button type="button" id="btnAlternarAvisos">${on ? 'Desactivar' : 'Activar'}</button></div>`;
+      caja.innerHTML = `<div class="av-permiso"><span>Notificaciones push ${on ? 'activadas en este dispositivo.' : 'desactivadas.'}</span><button type="button" id="btnAlternarAvisos">${on ? 'Desactivar' : 'Activar'}</button></div>`;
     } else if(Notification.permission === 'denied'){
       caja.innerHTML = '<div class="av-permiso"><span>Los avisos del dispositivo están bloqueados en los ajustes del navegador.</span></div>';
     } else {
-      caja.innerHTML = '<div class="av-permiso"><span>Activa los avisos del dispositivo para enterarte cuando haya algo nuevo.</span><button type="button" id="btnActivarAvisos">Activar</button></div>';
+      caja.innerHTML = '<div class="av-permiso"><span>Activa las notificaciones push para recibir avisos aunque la web esté cerrada.</span><button type="button" id="btnActivarAvisos">Activar</button></div>';
     }
   }
 
@@ -3648,15 +3775,12 @@ LIGA_READY.then(() => {
   modalAvisos.addEventListener('click', e => {
     if(e.target === modalAvisos){ cerrarAvisos(); return; }
     if(e.target.id === 'btnActivarAvisos'){
-      Notification.requestPermission().then(p => {
-        if(p === 'granted') guardarLS(CLAVE_DISP, 'on');
-        pintarPermisoAvisos();
-      }).catch(() => {});
+      registrarPush().then(()=>pintarPermisoAvisos()).catch(err=>{ alert(err.message || 'No se pudieron activar las notificaciones.'); pintarPermisoAvisos(); });
       return;
     }
     if(e.target.id === 'btnAlternarAvisos'){
-      guardarLS(CLAVE_DISP, avisosDispositivoOn() ? 'off' : 'on');
-      pintarPermisoAvisos();
+      if(avisosDispositivoOn()) quitarPush().then(()=>pintarPermisoAvisos()).catch(err=>alert(err.message || 'No se pudieron desactivar las notificaciones.'));
+      else registrarPush().then(()=>pintarPermisoAvisos()).catch(err=>{ alert(err.message || 'No se pudieron activar las notificaciones.'); pintarPermisoAvisos(); });
       return;
     }
     const cab = e.target.closest('.av-cab');
@@ -3695,7 +3819,15 @@ LIGA_READY.then(() => {
 
   actualizarCampana();
   if(!campanaPunto.hidden) setTimeout(() => btnAvisos.classList.add('suena'), 900);
-  avisarDelDispositivo();
+  const reactivarPush = () => {
+    if(avisosDispositivoOn() && 'Notification' in window && Notification.permission === 'granted'){
+      registrarPush().catch(err => console.error(err));
+    }
+  };
+  reactivarPush();
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible') reactivarPush();
+  });
 
   const appInstalada = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   if(appInstalada && 'Notification' in window && Notification.permission === 'default' && !leerLS('liga_imperium_avisos_preguntado', false)){
