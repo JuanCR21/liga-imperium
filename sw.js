@@ -1,5 +1,4 @@
-/* Service worker de Liga Imperium Fantasy */
-const VERSION = 'liga-imperium-v3';
+const VERSION = 'liga-imperium-v4';
 const NUCLEO = ['./', 'index.html', 'calc.js', 'loader.js', 'manifest.json', 'icon-192.png'];
 
 self.addEventListener('install', (e) => {
@@ -48,12 +47,68 @@ self.addEventListener('fetch', (e) => {
   const mismoOrigen = url.origin === self.location.origin;
 
   if (mismoOrigen) {
-    if (req.mode === 'navigate') { e.respondWith(redPrimero(req, true)); return; }
-    if (/\.(js|json|html|webmanifest)$/i.test(url.pathname)) { e.respondWith(redPrimero(req, false)); return; }
-    if (/\.(png|jpe?g|webp|svg|gif|ico)$/i.test(url.pathname)) { e.respondWith(guardadaYRefresca(req)); return; }
+    if (req.mode === 'navigate') {
+      e.respondWith(redPrimero(req, true));
+      return;
+    }
+    if (/\.(js|json|html|webmanifest)$/i.test(url.pathname)) {
+      e.respondWith(redPrimero(req, false));
+      return;
+    }
+    if (/\.(png|jpe?g|webp|svg|gif|ico)$/i.test(url.pathname)) {
+      e.respondWith(guardadaYRefresca(req));
+      return;
+    }
     return;
   }
+
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
     e.respondWith(guardadaYRefresca(req));
   }
+});
+
+self.addEventListener('push', (e) => {
+  let datos = {};
+
+  try {
+    datos = e.data ? e.data.json() : {};
+  } catch (err) {
+    try {
+      datos = { body: e.data ? e.data.text() : '' };
+    } catch (e2) {}
+  }
+
+  const titulo = String(datos.title || 'Liga Imperium Fantasy').slice(0, 80);
+
+  const opciones = {
+    body: String(datos.body || '').slice(0, 240),
+    icon: datos.icon || 'icon-192.png',
+    badge: datos.badge || 'icon-192.png',
+    tag: datos.tag || 'liga-imperium-aviso-unico',
+    renotify: true,
+    data: { url: datos.url || './' }
+  };
+
+  e.waitUntil(self.registration.showNotification(titulo, opciones));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+
+  const destino = new URL(
+    e.notification.data && e.notification.data.url || './',
+    self.location.origin
+  ).href;
+
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ventanas => {
+      for (const ventana of ventanas) {
+        if (ventana.url.startsWith(self.location.origin) && 'focus' in ventana) {
+          ventana.navigate(destino);
+          return ventana.focus();
+        }
+      }
+      return clients.openWindow(destino);
+    })
+  );
 });
