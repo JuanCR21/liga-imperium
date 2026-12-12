@@ -1951,6 +1951,40 @@ LIGA_READY.then(() => {
     return t;
   }
 
+  function evolucionPosicionesCronologica(history, teams){
+    const ordenado = [...(history || [])];
+    const tabla = {};
+    Object.keys(teams).forEach(n => { tabla[n] = emptyTeamRow(); });
+    const jornadas = [];
+    const posiciones = {};
+    Object.keys(teams).forEach(n => { posiciones[n] = []; });
+    ordenado.forEach(j => {
+      if(j.type === 'caos'){
+        (j.matches || []).forEach(m => {
+          if(tabla[m.team]) applyCaosResult(tabla, m.team, m.points);
+        });
+      } else {
+        (j.matches || []).forEach(m => {
+          if(tabla[m.home] && tabla[m.away]){
+            applyNormalMatch(tabla, m.home, m.away, m.pHome, m.pAway);
+          }
+        });
+      }
+      jornadas.push(j.number);
+      sortedStandings(tabla).forEach((f, i) => {
+        if(posiciones[f.name]) posiciones[f.name].push(i + 1);
+      });
+    });
+    return { jornadas, posiciones };
+  }
+  function partidosDeEquipoCronologicos(history, nombre){
+    const orden = new Map((history || []).map((j, i) => [j.number, i]));
+    return partidosDeEquipo(history, nombre).sort((a, b) =>
+      (orden.get(a.jornada) ?? Number.MAX_SAFE_INTEGER) -
+      (orden.get(b.jornada) ?? Number.MAX_SAFE_INTEGER)
+    );
+  }
+
   /* ---------------- Carga y pinta una temporada completa ---------------- */
   function cargarTemporada(key){
     const season = LIGA_DATA.seasons[key];
@@ -2068,7 +2102,7 @@ LIGA_READY.then(() => {
       const ordenTabla = sortedStandings(tablaObjeto).map(f => f.name);
       const puesto = n => ordenTabla.indexOf(n);
       const nombres = Object.keys(tablaObjeto);
-      const jugados = n => partidosDeEquipo(history, n).filter(p => !p.caos);
+      const jugados = n => partidosDeEquipoCronologicos(history, n).filter(p => !p.caos);
       const resultado = p => p.propio > p.ajeno ? 'victoria' : p.propio < p.ajeno ? 'derrota' : 'empate';
       const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       const coma = x => String(x).replace('.', ',');
@@ -2322,7 +2356,7 @@ LIGA_READY.then(() => {
         unidad: m => `${m.gHome + m.gAway} goles`,
       });
 
-      const evo = evolucionPosiciones(history, teams);
+      const evo = evolucionPosicionesCronologica(history, teams);
       function jornadasLider(n){
         const pos = evo.posiciones[n] || [];
         const rangos = [];
@@ -2402,7 +2436,7 @@ LIGA_READY.then(() => {
       const ptsDe = p => p.caos ? p.points : p.ptsPropio;
       const mejorDe = n => {
         let mejor = null;
-        partidosDeEquipo(history, n).forEach(p => { if(!mejor || ptsDe(p) > ptsDe(mejor)) mejor = p; });
+        partidosDeEquipoCronologicos(history, n).forEach(p => { if(!mejor || ptsDe(p) > ptsDe(mejor)) mejor = p; });
         return mejor;
       };
       anadirEquipos({
@@ -2414,7 +2448,7 @@ LIGA_READY.then(() => {
         subFila: e => e.mejor.caos ? `Jornada ${e.mejor.jornada} · caos` : `Jornada ${e.mejor.jornada} · vs ${e.mejor.rival}`,
         valorFila: e => e.valor, unidad: () => 'puntos fantasy',
         detalle: e => {
-          const ps = partidosDeEquipo(history, e.nombre);
+          const ps = partidosDeEquipoCronologicos(history, e.nombre);
           const tope = Math.max(100, e.valor);
           return bloque('Puntos fantasy por jornada', barras(ps.map(p => ({
             j: p.jornada, v: ptsDe(p), cls: p === e.mejor ? 'victoria' : 'empate',
@@ -2576,7 +2610,7 @@ LIGA_READY.then(() => {
 
     function renderEvolucion(){
       const seccion = document.getElementById('evolucion');
-      const { jornadas, posiciones } = evolucionPosiciones(season.history, teams);
+      const { jornadas, posiciones } = evolucionPosicionesCronologica(season.history, teams);
       const nombresEquipos = Object.keys(teams);
       const n = nombresEquipos.length;
 
@@ -2804,7 +2838,7 @@ LIGA_READY.then(() => {
 
       function pintarGrafico(){
         const pasos = ultimosPasos;
-        const evo = evolucionPosiciones(history, teams);
+        const evo = evolucionPosicionesCronologica(history, teams);
         const total = evo.jornadas.length;
         const reales = evo.jornadas.slice(-5).map((n, i, arr) => {
           const idx = total - arr.length + i;
@@ -3371,7 +3405,7 @@ LIGA_READY.then(() => {
         return;
       }
       const ta = standingsBase[a], tb = standingsBase[b];
-      const pa = partidosDeEquipo(history, a), pb = partidosDeEquipo(history, b);
+      const pa = partidosDeEquipoCronologicos(history, a), pb = partidosDeEquipoCronologicos(history, b);
       const fantasy = ps => ps.reduce((s, p) => s + (p.caos ? p.points : p.ptsPropio), 0);
       const fa = fantasy(pa), fb = fantasy(pb);
       const mediaF = (f, ps) => ps.length ? Math.round(f / ps.length * 10) / 10 : 0;
@@ -3420,7 +3454,7 @@ LIGA_READY.then(() => {
         </div>`;
 
       const duelos = [];
-      [...history].sort((x, y) => x.number - y.number).forEach(j => {
+      [...history].forEach(j => {
         if(j.type === 'caos') return;
         const m = j.matches.find(x => (x.home === a && x.away === b) || (x.home === b && x.away === a));
         if(m) duelos.push({ jornada: j.number, m });
@@ -3454,7 +3488,7 @@ LIGA_READY.then(() => {
 
       const mapa = (ps) => { const o = {}; ps.forEach(p => { o[p.jornada] = p; }); return o; };
       const ma = mapa(pa), mb = mapa(pb);
-      const jornadas = [...history].map(h => h.number).sort((x, y) => x - y);
+      const jornadas = [...history].map(h => h.number);
       const resDe = p => p.caos ? 'caos' : p.propio > p.ajeno ? 'victoria' : p.propio < p.ajeno ? 'derrota' : 'empate';
       const letra = p => p.caos ? '⚡' : p.propio > p.ajeno ? 'G' : p.propio < p.ajeno ? 'P' : 'E';
       const ptsJ = p => p.caos ? p.added : (p.propio > p.ajeno ? 3 : p.propio === p.ajeno ? 1 : 0);
@@ -3615,7 +3649,7 @@ LIGA_READY.then(() => {
   const listaAvisos = [];
   const temporadaAvisos = LIGA_DATA.seasons[LIGA_DATA.currentSeason];
   if(plantillaJornada.activa && temporadaAvisos && temporadaAvisos.history && temporadaAvisos.history.length){
-    const evo = evolucionPosiciones(temporadaAvisos.history, temporadaAvisos.teams);
+    const evo = evolucionPosicionesCronologica(temporadaAvisos.history, temporadaAvisos.teams);
     [...temporadaAvisos.history].sort((a, b) => b.number - a.number).slice(0, 4).forEach(h => {
       const idx = evo.jornadas.indexOf(h.number);
       const lider = Object.keys(temporadaAvisos.teams).find(t => evo.posiciones[t][idx] === 1) || '';
